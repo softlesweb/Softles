@@ -1,6 +1,7 @@
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
 import WorkShowcase from "./components/WorkShowcase";
+import StartingPointSection from "./components/StartingPointSection";
 import OurServicesSection from "./components/OurServicesSection";
 // import IndustriesSection from "./components/IndustriesSection";
 import OurApproachSection from "./components/OurApproachSection";
@@ -19,6 +20,7 @@ export default function Home() {
       <Hero />
       <WorkShowcase />
       <OurServicesSection />
+      <StartingPointSection />
       <StatementSection />
       {/* <IndustriesSection /> */}
       <OurApproachSection />

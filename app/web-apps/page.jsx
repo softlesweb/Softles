@@ -1,4 +1,4 @@
-import { Rocket, LayoutDashboard, Wrench, Store, Target, Eye, FileCode2, Wallet, ShieldCheck, Smartphone, Gauge, Plug, Sparkles, Bot, Workflow, FileSpreadsheet, Users, Inbox, Puzzle, Layers, TrendingUp } from "lucide-react";
+import { Rocket, LayoutDashboard, Wrench, Store, Target, Eye, FileCode2, Wallet, ShieldCheck, Smartphone, Gauge, Plug, Sparkles, Bot, Workflow, Contact, ClipboardList, FileSpreadsheet, Users, Inbox, Puzzle, Layers, TrendingUp } from "lucide-react";
 import { SiReact, SiNextdotjs, SiTypescript, SiNodedotjs, SiPostgresql, SiMongodb, SiSupabase, SiPrisma, SiStripe, SiRazorpay, SiDocker, SiVercel } from "react-icons/si";
 import Footer from "../components/Footer";
 import ContactSection from "../components/ContactSection";
@@ -42,6 +42,20 @@ const scaleSigns = [
 
 const services = [
   {
+    icon: <Contact {...i26} />,
+    title: "CRM",
+    desc: "Leads, follow-ups, quotes and WhatsApp chats in one place, set up around how your team sells.",
+    badge: "Sales",
+    bullets: ["Lead capture from your website", "Follow-up reminders", "Quotes & invoices", "WhatsApp conversations"],
+  },
+  {
+    icon: <ClipboardList {...i26} />,
+    title: "HRMS",
+    desc: "Attendance, leave, payroll and staff records without spreadsheets, so HR work doesn't grow with every hire.",
+    badge: "Teams",
+    bullets: ["Attendance & shifts", "Leave requests & approvals", "Payroll & payslips", "Staff records & documents"],
+  },
+  {
     icon: <Rocket {...i26} />,
     title: "SaaS Products & MVPs",
     desc: "Go from idea to a working product people can sign up for and pay for, with the core features first and nothing that slows the launch.",
@@ -50,8 +64,8 @@ const services = [
   },
   {
     icon: <LayoutDashboard {...i26} />,
-    title: "Customer Portals & Dashboards",
-    desc: "Give customers a place to log in, track orders, download invoices, raise requests and see their data, without emailing your team.",
+    title: "Custom Portals & Dashboards",
+    desc: "Booking, school, member and customer portals where people log in, track orders, download invoices, raise requests and see their data, without emailing your team.",
     bullets: ["Role-based access", "Reports & charts", "File uploads & downloads", "Notifications"],
   },
   {

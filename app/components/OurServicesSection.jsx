@@ -24,6 +24,67 @@ const services = [
     number: "01",
     icon: (
       <svg {...iconProps}>
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+        <path d="M2 12h20" />
+      </svg>
+    ),
+    href: "/websites",
+    linkLabel: "Learn more",
+    title: "Websites",
+    description: "Your online presence: websites that bring you customers.",
+    items: [
+      "WordPress websites",
+      "Custom websites",
+      "E-commerce stores: Shopify & WooCommerce",
+      "Found on Google, with a business profile",
+    ],
+  },
+  {
+    number: "02",
+    icon: (
+      <svg {...iconProps}>
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+        <path d="M2 8h20" />
+        <path d="M6 4v4" />
+        <path d="M10 4v4" />
+      </svg>
+    ),
+    href: "/web-apps",
+    linkLabel: "Learn more",
+    title: "Web Apps",
+    description: "Software built around the way you work, so you can scale.",
+    items: [
+      "CRM: leads, follow-ups & WhatsApp",
+      "HRMS: attendance, leave & payroll",
+      "Booking, school & member portals",
+      "SaaS products & MVPs",
+    ],
+  },
+  {
+    number: "03",
+    icon: (
+      <svg {...iconProps}>
+        <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+        <path d="M20 3v4" />
+        <path d="M22 5h-4" />
+      </svg>
+    ),
+    href: "/automations",
+    linkLabel: "Learn more",
+    title: "AI & Automations",
+    description: "Hand the repetitive work to software and save your team time.",
+    items: [
+      "WhatsApp replies & reminders",
+      "AI chatbots & assistants",
+      "CRM, payment & tool integrations",
+      "Records that update themselves",
+    ],
+  },
+  {
+    number: "04",
+    icon: (
+      <svg {...iconProps}>
         <path d="M12 19l7-7 3 3-7 7-3-3z" />
         <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
         <path d="M2 2l7.586 7.586" />
@@ -39,63 +100,6 @@ const services = [
       "Design systems & branding",
       "Interactive prototypes",
       "User testing",
-    ],
-  },
-  {
-    number: "02",
-    icon: (
-      <svg {...iconProps}>
-        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-        <path d="M3 6h18" />
-        <path d="M16 10a4 4 0 0 1-8 0" />
-      </svg>
-    ),
-    href: "/shopify-development",
-    linkLabel: "Learn more",
-    title: "Shopify Development",
-    description: "Storefronts and apps built for conversion, brand, and speed.",
-    items: [
-      "Custom Theme Development",
-      "Headless & Next.js / Hydrogen",
-      "Shopify App Development",
-      "Integrations & Automation",
-    ],
-  },
-  {
-    number: "03",
-    icon: (
-      <svg {...iconProps}>
-        <path d="M16 18l6-6-6-6" />
-        <path d="M8 6l-6 6 6 6" />
-      </svg>
-    ),
-    href: "/wordpress-development",
-    linkLabel: "Learn more",
-    title: "WordPress Development",
-    description: "Custom themes, plugins, and headless builds — pixel-perfect, to spec.",
-    items: [
-      "Custom Theme Development",
-      "Headless WordPress (Next.js)",
-      "Plugin & WooCommerce Extensions",
-      "Integrations & Automation",
-    ],
-  },
-  {
-    number: "04",
-    icon: (
-      <svg {...iconProps}>
-        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-      </svg>
-    ),
-    href: "/integrations-automation",
-    linkLabel: "Learn more",
-    title: "Integrations & Automation",
-    description: "Your store, CRM, and back office — finally talking to each other.",
-    items: [
-      "API & CRM integrations",
-      "Workflow & AI automation",
-      "Payments, shipping & ERP",
-      "Custom web apps when needed",
     ],
   },
 ];
