@@ -6,7 +6,11 @@ const withBundleAnalyzer = createBundleAnalyzer({
 });
 
 const nextConfig = withBundleAnalyzer({
-  // ...other Next.js config options
+  // Short, QR-friendly link that opens the quick-query pop-up on the homepage.
+  // Query strings pass through, e.g. /query?src=qr -> /?query=1&src=qr
+  async redirects() {
+    return [{ source: '/query', destination: '/?query=1', permanent: false }];
+  },
 });
 
 export default nextConfig;
