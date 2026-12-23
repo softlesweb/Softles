@@ -77,7 +77,13 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      // Keep in-page anchor scrolling smooth, but jump instantly on page changes
+      // (Next.js did this by default before v16).
+      data-scroll-behavior="smooth"
+    >
       <body
         className={`${display.variable} ${body.variable} antialiased`}
       >

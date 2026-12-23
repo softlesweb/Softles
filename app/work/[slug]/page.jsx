@@ -14,13 +14,11 @@ export function generateStaticParams() {
 }
 
 // The project list is a static array, so anything outside it is a dead URL —
-// a retired slug, a typo, a stale link. Without this the router still renders
-// the segment and notFound() comes back as a soft 404: the right page, but a
-// 200, which search engines index as a real page.
-export const dynamicParams = false;
-
-export function generateMetadata({ params }) {
-  const p = getProject(params.slug);
+// a retired slug, a typo, a stale link. Every real slug is prebuilt above; an
+// unknown one falls through to notFound() below.
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const p = getProject(slug);
   if (!p) return {};
   return {
     title: `${p.name} — ${p.category} case study | SoftLes`,
@@ -34,8 +32,9 @@ export function generateMetadata({ params }) {
   };
 }
 
-export default function WorkDetail({ params }) {
-  const project = getProject(params.slug);
+export default async function WorkDetail({ params }) {
+  const { slug } = await params;
+  const project = getProject(slug);
   if (!project) notFound();
 
   const more = projects.filter((p) => p.slug !== project.slug).slice(0, 3);
