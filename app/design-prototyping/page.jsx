@@ -1,4 +1,5 @@
 import Footer from "../components/Footer";
+import ContactSection from "../components/ContactSection";
 import DesignHero from "./components/DesignHero";
 import DesignProjects from "./components/DesignProjects";
 import DesignTrust from "./components/DesignTrust";
@@ -7,7 +8,6 @@ import DesignProcess from "./components/DesignProcess";
 import DesignTechStack from "./components/DesignTechStack";
 import DesignDeliverables from "./components/DesignDeliverables";
 import DesignFAQ from "./components/DesignFAQ";
-import DesignCTA from "./components/DesignCTA";
 
 export const metadata = {
   title: "Web Design & Prototyping Services — SoftLes",
@@ -34,8 +34,7 @@ export default function DesignPrototyping() {
       <DesignDeliverables />
       <DesignTechStack />
       <DesignFAQ />
-      <DesignCTA />
-      <Footer />
+      <ContactSection />      <Footer />
     </main>
   );
 }

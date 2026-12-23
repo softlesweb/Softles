@@ -1,4 +1,6 @@
 import Footer from "../components/Footer";
+import ContactSection from "../components/ContactSection";
+import RelatedServices from "../components/service/RelatedServices";
 import ShopifyHero from "./components/ShopifyHero";
 import ShopifyTrust from "./components/ShopifyTrust";
 import ShopifyServices from "./components/ShopifyServices";
@@ -7,7 +9,6 @@ import ShopifyTechStack from "./components/ShopifyTechStack";
 import ShopifyProjects from "./components/ShopifyProjects";
 import ShopifyBenefits from "./components/ShopifyBenefits";
 import ShopifyFAQ from "./components/ShopifyFAQ";
-import ShopifyCTA from "./components/ShopifyCTA";
 
 export const metadata = {
   title: "Shopify Development Services — SoftLes",
@@ -32,9 +33,12 @@ export default function ShopifyDevelopment() {
       <ShopifyProcess />
       <ShopifyTechStack />
       <ShopifyBenefits />
+      <RelatedServices
+        show={["custom", "wordpress", "compare"]}
+        copy="Shopify is the best fit for most stores. If you mainly publish content, or need something fully custom, we build those too."
+      />
       <ShopifyFAQ />
-      <ShopifyCTA />
-      <Footer />
+      <ContactSection />      <Footer />
     </main>
   );
 }

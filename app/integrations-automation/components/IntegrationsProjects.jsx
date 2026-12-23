@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
 import { enter } from "@/app/components/_components/motion-presets";
 
 // Reuse the homepage project data — these three lean on wiring systems together.
-const shown = ["sandeshsetu", "librarysetu", "brunswick-fur-food"]
+const shown = ["iwish-automation", "sandeshsetu", "librarysetu", "brunswick-fur-food"]
   .map((slug) => projects.find((p) => p.slug === slug))
   .filter(Boolean);
 
@@ -24,7 +24,7 @@ export default function IntegrationsProjects() {
             Systems that talk to each other
           </WordReveal>
           <motion.p {...enter(2)} className="softles-section-copy max-w-3xl">
-            Products where the integration work is the product — messaging platforms, operations software, and subscription commerce.
+            Workflows and products where the integration work is the product: a lead-to-enrolment pipeline, messaging platforms, operations software and subscription commerce.
           </motion.p>
         </div>
       </div>
