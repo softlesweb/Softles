@@ -1,4 +1,4 @@
-import { Rocket, LayoutDashboard, Wrench, Store, Target, Eye, FileCode2, Wallet, ShieldCheck, Smartphone, Gauge, Plug, Sparkles, Bot, Workflow } from "lucide-react";
+import { Rocket, LayoutDashboard, Wrench, Store, Target, Eye, FileCode2, Wallet, ShieldCheck, Smartphone, Gauge, Plug, Sparkles, Bot, Workflow, FileSpreadsheet, Users, Inbox, Puzzle, Layers, TrendingUp } from "lucide-react";
 import { SiReact, SiNextdotjs, SiTypescript, SiNodedotjs, SiPostgresql, SiMongodb, SiSupabase, SiPrisma, SiStripe, SiRazorpay, SiDocker, SiVercel } from "react-icons/si";
 import Footer from "../components/Footer";
 import ContactSection from "../components/ContactSection";
@@ -29,6 +29,16 @@ export const metadata = {
 
 const i20 = { size: 20, strokeWidth: 2 };
 const i26 = { size: 26, strokeWidth: 2 };
+
+// Signs a business has outgrown its tools: the page is built around scaling.
+const scaleSigns = [
+  { icon: <FileSpreadsheet {...i20} />, title: "Spreadsheets are holding you back", desc: "Shared sheets break, versions multiply and nobody trusts the numbers. An app gives you one source of truth." },
+  { icon: <Users {...i20} />, title: "Growth means hiring for admin", desc: "If every new customer adds manual work, a web app lets you grow without growing the team at the same pace." },
+  { icon: <Inbox {...i20} />, title: "Customers keep asking for updates", desc: "A portal where customers log in to see orders, bookings or invoices answers those questions for you." },
+  { icon: <Puzzle {...i20} />, title: "Off-the-shelf tools don't fit", desc: "When you're bending your process around someone else's software, it's time for software built around yours." },
+  { icon: <Layers {...i20} />, title: "Data spread across too many tools", desc: "Bring sales, operations and customers into one system, so reports take minutes instead of days." },
+  { icon: <TrendingUp {...i20} />, title: "Ready to sell software itself", desc: "Turn what you know into a SaaS product others pay for, built to handle growth from the first release." },
+];
 
 const services = [
   {
@@ -103,6 +113,7 @@ const related = [
 ];
 
 const faqs = [
+  { q: "When does my business need a web app?", a: "When growth starts creating more manual work than your team can handle: orders tracked in spreadsheets, customers chasing updates, the same data typed into three tools. A web app takes over that work, so you can serve more customers without hiring at the same pace." },
   { q: "What's the difference between a website and a web app?", a: "A website mainly presents information: pages people read. A web app is software people use: they log in, enter data, and get something done, such as booking, tracking, managing or paying. Many projects are a bit of both, and we build both." },
   { q: "How much does it cost to build a web app?", a: "It depends on the features, user roles and integrations. We start by scoping a focused first release, an MVP, and give you a fixed price for it. That keeps the first investment sensible and lets real users guide what you build next." },
   { q: "How long does it take to build an MVP?", a: "Most MVPs take 6–12 weeks from kickoff to launch. Simple internal tools can be faster; marketplaces and products with many roles take longer. You'll see working software in weekly demos throughout." },
@@ -116,29 +127,37 @@ export default function WebAppDevelopment() {
     <main className="bg-page overflow-x-hidden">
       <EditorialHero
         variant="web-apps"
-        eyebrow="Web App Development"
+        eyebrow="Web Apps · For scaling"
         thin="We build"
         name="web apps"
-        mid="your team can"
-        fillWord="rely on."
-        sub="SaaS products, customer portals, dashboards and internal tools, built in fixed-scope sprints with a demo every week and code you own."
+        mid="that help you"
+        fillWord="scale."
+        sub="When spreadsheets and off-the-shelf tools stop keeping up, a web app lets you serve more customers without adding more people. SaaS products, customer portals, dashboards and internal tools, with code you own."
         projectsLabel="See our apps"
       />
       <ProjectsSection
         tone="primary"
         eyebrow="Apps & Products"
-        title="Software people use every day"
+        title="Software built to scale"
         copy="Products we've designed and built, from a movie discovery platform to SaaS tools for messaging and library management."
         slugs={["arttech-lms", "recobee", "librarysetu", "sandeshsetu"]}
       />
-      <ServicesSection
+      <FeatureListSection
         tone="secondary"
-        title="What we build"
-        copy="Custom software for the parts of your business that spreadsheets, off-the-shelf tools and plugins can't handle."
+        id="scaling"
+        eyebrow="Built for Scaling"
+        title="When it's time for a web app"
+        copy="Websites bring customers in. Web apps let you handle more of them. These are the signs a business has outgrown its tools."
+        items={scaleSigns}
+      />
+      <ServicesSection
+        tone="primary"
+        title="Software that lets you scale"
+        copy="Custom software for the parts of your business that spreadsheets, off-the-shelf tools and plugins can't keep up with as you grow."
         services={services}
       />
       <FeatureListSection
-        tone="primary"
+        tone="secondary"
         id="approach"
         eyebrow="Our Approach"
         title="How we keep software projects on track"
@@ -146,24 +165,24 @@ export default function WebAppDevelopment() {
         items={howWeKeepItOnTrack}
       />
       <TechSection
-        tone="secondary"
+        tone="primary"
         copy="A modern, widely used stack, so your app is fast, secure and easy to hire for."
         techs={techs}
       />
       <ProcessSection
-        tone="primary"
+        tone="secondary"
         title="Our Web App Development Process"
         copy="From a fuzzy idea to software in users' hands, in clear, reviewable steps."
         steps={steps}
       />
       <BenefitsSection
-        tone="secondary"
-        title="Why build your app with SoftLes"
+        tone="primary"
+        title="Built to scale with you"
         copy="A small senior team that designs, builds and runs software, and treats your product like it's our own."
         items={benefits}
       />
       <LinkCardsSection
-        tone="primary"
+        tone="secondary"
         eyebrow="Related Services"
         title="Make your app do more"
         copy="Web apps get more valuable when they're connected and smart."

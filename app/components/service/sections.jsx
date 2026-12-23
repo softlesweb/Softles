@@ -292,8 +292,8 @@ export function ComparisonSection({ id = "compare", tone, eyebrow, title, copy, 
   );
 }
 
-export function FaqBlock({ title = "Frequently asked questions", copy, faqs }) {
-  return <FaqSection title={title} copy={copy} faqs={faqs} />;
+export function FaqBlock({ title = "Frequently asked questions", copy, faqs, tone }) {
+  return <FaqSection title={title} copy={copy} faqs={faqs} tone={tone} />;
 }
 
 export function CTASection({ eyebrow = "Let's Build Together", title, copy, primaryLabel = "Book Discovery Call" }) {
