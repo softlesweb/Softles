@@ -11,6 +11,12 @@ const WORD_STAGGER = 0.08; // seconds between words
 const FILL_AT = 500;
 const FILL_MS = 1500;
 const HOLD_MS = 120; // beat at 100% before leaving
+// When the page's JavaScript arrives late, time already spent on the overlay
+// counts towards the fill, which still gets at least this long.
+const MIN_FILL_MS = 700;
+// Waiting for a slow route: the count stops here and creeps towards 99% until
+// the page arrives, so it never sits frozen on "100%".
+const WAIT_AT = 0.9;
 const OUT_MS = 700;
 // Longest we will wait at 100% for the route to commit. If a click is
 // intercepted somewhere downstream the navigation never lands, and without
@@ -20,13 +26,14 @@ const MAX_WAIT_MS = 5000;
 const clamp01 = (n) => (n < 0 ? 0 : n > 1 ? 1 : n);
 const easeOut = (n) => 1 - Math.pow(1 - n, 3);
 
-export default function PagePreloader({ eyebrow, title, ready = true, onDone }) {
+export default function PagePreloader({ eyebrow, title, ready = true, onDone, fromPageStart = false }) {
   const [gone, setGone] = useState(false);
   const [typed, setTyped] = useState("");
   const [risen, setRisen] = useState(false);
   const rootRef = useRef(null);
   const fillRef = useRef(null);
   const countRef = useRef(null);
+  const sweepRef = useRef(null);
   // On a client-side navigation the overlay must outlast the route change: it
   // plays its own timeline but holds at 100% until the new page has committed.
   const readyRef = useRef(ready);
@@ -35,6 +42,8 @@ export default function PagePreloader({ eyebrow, title, ready = true, onDone }) 
   onDoneRef.current = onDone;
 
   useEffect(() => {
+    // JavaScript is running: drop the CSS sweep that covered the wait for it.
+    if (sweepRef.current) sweepRef.current.style.display = "none";
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     let done = false;
@@ -72,42 +81,49 @@ export default function PagePreloader({ eyebrow, title, ready = true, onDone }) 
     }, TYPE_MS);
     const rise = setTimeout(() => setRisen(true), WORDS_AT);
 
+    const late = fromPageStart ? performance.now() : 0;
+    const fillAt = Math.max(0, FILL_AT - late);
+    const fill = late > FILL_AT ? Math.max(MIN_FILL_MS, FILL_MS - (late - FILL_AT)) : FILL_MS;
     const start = performance.now();
     let raf;
-    let waitFrom = null; // when we started holding at 100% for the route
-    let waited = 0;
-    let gaveUp = false; // waited out MAX_WAIT_MS — leave without the route
+    let last = start;
+    let shown = 0; // progress on screen, 0..1
+    let capFrom = null; // when we started waiting for the route
+    let gaveUp = false; // waited out MAX_WAIT_MS — finish without the route
+    let fullAt = null; // when the count reached 100%
     const tick = (now) => {
       const t = now - start;
-      const p = easeOut(clamp01((t - FILL_AT) / FILL_MS));
-      if (fillRef.current) fillRef.current.style.width = `${p * 100}%`;
+      const dt = now - last;
+      last = now;
+      let target = easeOut(clamp01((t - fillAt) / fill));
+      if (!readyRef.current && !gaveUp && target > WAIT_AT) {
+        if (capFrom === null) capFrom = now;
+        if (now - capFrom > MAX_WAIT_MS) gaveUp = true; // the route is not coming
+        target = WAIT_AT + (0.99 - WAIT_AT) * (1 - Math.exp(-(now - capFrom) / 2500));
+      }
+      // Follows the timeline exactly, except after a wait, when it eases up to
+      // the end instead of jumping.
+      if (capFrom === null || target <= shown) shown = Math.max(shown, target);
+      else shown += (target - shown) * Math.min(1, dt / 140);
+      if (1 - shown < 0.004) shown = 1;
+
+      if (fillRef.current) fillRef.current.style.width = `${shown * 100}%`;
       if (countRef.current) {
-        countRef.current.style.left = `${p * 100}%`;
+        countRef.current.style.left = `${shown * 100}%`;
         // Trails the tip once there is room; near 0% it sits inside the rail
         // instead of hanging off the left edge.
-        countRef.current.style.transform = `translateX(-${Math.min(1, p * 10) * 100}%)`;
-        countRef.current.textContent = `${Math.round(p * 100)}%`;
+        countRef.current.style.transform = `translateX(-${Math.min(1, shown * 10) * 100}%)`;
+        countRef.current.textContent = `${Math.round(shown * 100)}%`;
       }
-      const leaveAt = FILL_AT + FILL_MS + HOLD_MS;
-      if (t > leaveAt) {
-        // Once we have given up, stay given up — re-entering the wait on every
-        // later frame would freeze the exit half-played.
-        if (!readyRef.current && !gaveUp) {
-          if (waitFrom === null) waitFrom = now;
-          if (now - waitFrom < MAX_WAIT_MS) return;
-          gaveUp = true; // the route is not coming; leave rather than hold the page
-        }
-        if (waitFrom !== null) {
-          waited += now - waitFrom;
-          waitFrom = null;
-        }
-        const e = t - leaveAt - waited;
-        const k = easeOut(clamp01(e / OUT_MS));
-        if (rootRef.current) rootRef.current.style.transform = `translateY(${-100 * k}%)`;
-        if (e >= OUT_MS) {
-          finish();
-          stop();
-        }
+      if (shown < 1) return;
+      if (fullAt === null) fullAt = now;
+      const e = now - fullAt - HOLD_MS;
+      if (e < 0) return;
+      const k = easeOut(clamp01(e / OUT_MS));
+      if (rootRef.current) rootRef.current.style.transform = `translateY(${-100 * k}%)`;
+      if (e >= OUT_MS) {
+        finish();
+        stop();
       }
     };
     const frame = () => {
@@ -134,6 +150,7 @@ export default function PagePreloader({ eyebrow, title, ready = true, onDone }) 
       stop();
       document.body.style.overflow = prev;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [eyebrow]);
 
   if (gone) return null;
@@ -144,6 +161,7 @@ export default function PagePreloader({ eyebrow, title, ready = true, onDone }) 
   return (
     <div
       ref={rootRef}
+      data-preloader=""
       role="status"
       aria-live="polite"
       className="fixed inset-0 z-[130] flex select-none items-center justify-center bg-page will-change-transform"
@@ -174,6 +192,10 @@ export default function PagePreloader({ eyebrow, title, ready = true, onDone }) 
           ))}
         </div>
         <div className="relative h-px bg-ink/15">
+          {/* Moves before the page's JavaScript has loaded; hidden once it runs */}
+          <span ref={sweepRef} className="absolute inset-0 overflow-hidden">
+            <span className="sl-sweep" />
+          </span>
           <span
             ref={fillRef}
             className="absolute left-0 top-0 h-full w-0 bg-gradient-to-r from-brand to-brand-2 shadow-[0_0_12px_rgba(255,77,87,0.6)]"

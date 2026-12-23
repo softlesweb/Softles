@@ -81,11 +81,13 @@ export default function RootLayout({ children }) {
       <body
         className={`${display.variable} ${body.variable} antialiased`}
       >
-        {/* Applies the saved theme before first paint so there's no flash. */}
+        {/* Applies the saved theme, and skips an already-seen preloader, before first paint. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(localStorage.getItem('softles-theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}",
+              "try{if(localStorage.getItem('softles-theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}" +
+              // Skip the preloader before first paint on a page already seen in this tab.
+              "try{if(JSON.parse(sessionStorage.getItem('softles:preloaded')||'[]').indexOf(location.pathname)>-1)document.documentElement.classList.add('sl-preloaded');}catch(e){}",
           }}
         />
         <a
