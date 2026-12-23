@@ -396,16 +396,16 @@ export const projects = [
     summary:
       "A lead-to-enrolment pipeline in n8n: every trial booked, reminded, followed up, invoiced and enrolled without anyone copying data between tools.",
     overview:
-      "iWish Academy runs live online classes. We built the automation behind their trial funnel: four n8n workflows that connect the website, Zoho CRM, the Wise.live classroom, WhatsApp, email and Zoho Books. A trial booking becomes a CRM lead, a student, a scheduled class and a series of reminders; a payment becomes a GST invoice, an enrolled student and paid classes.",
+      "iWish Academy runs live online classes. We automated the admin behind their trial funnel with n8n, connecting the website, Zoho CRM, the Wise.live classroom, WhatsApp, email and Zoho Books, so enquiries, classes, reminders, payments and invoices are handled without anyone copying data between tools.",
     challenge:
       "Every new trial meant copying details between the website, the CRM and the classroom, sending reminders by hand, chasing no-shows and raising invoices one by one. Leads slipped through, and the team spent their day on admin instead of students.",
     solution:
-      "Rule-based n8n workflows for each stage: booking with slot checks and conflict alerts, timed WhatsApp and email reminders, attendance-based follow-ups, and payment handling that creates the invoice, converts the lead and registers paid classes. A separate workflow alerts the team the moment any step fails.",
+      "Four production workflows in n8n that keep the CRM, the classroom, messaging and accounts in step on their own, with a separate workflow that alerts the team the moment anything needs attention.",
     highlights: [
-      "Website form to booked trial class in seconds",
-      "24h, 1h and start-time reminders on WhatsApp & email",
-      "No-show and attendee follow-ups by attendance",
-      "GST invoice, enrolment and class credits on payment",
+      "Every enquiry lands in the CRM",
+      "Classes, reminders and follow-ups run on their own",
+      "Invoices and enrolment handled on payment",
+      "Failure alerts from day one",
     ],
     metrics: [
       { value: "992", label: "Runs in 7 days" },
@@ -415,9 +415,7 @@ export const projects = [
     services: ["Workflow automation", "CRM integration", "WhatsApp automation", "Payments & invoicing"],
     tags: ["Automation", "EdTech", "n8n"],
     pages: [
-      { label: "Overview", d: "/work/iwish-p0-d.jpg", m: "/work/iwish-p0-m.jpg", dW: 1100, dH: 1717, mW: 440, mH: 2417 },
-      { label: "Lead & trial booking", d: "/work/iwish-p1-d.jpg", m: "/work/iwish-p1-m.jpg", dW: 1100, dH: 2059, mW: 440, mH: 1866 },
-      { label: "Payment & enrolment", d: "/work/iwish-p2-d.jpg", m: "/work/iwish-p2-m.jpg", dW: 1100, dH: 1777, mW: 440, mH: 1592 },
+      { label: "Overview", d: "/work/iwish-p0-d.jpg", m: "/work/iwish-p0-m.jpg", dW: 1100, dH: 1135, mW: 440, mH: 1545 },
     ],
   },
 ];
