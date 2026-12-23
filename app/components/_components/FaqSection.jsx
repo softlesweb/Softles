@@ -9,7 +9,7 @@ const EASE = [0.22, 1, 0.36, 1];
 
 // Editorial two-column FAQ: sticky intro + help card on the left,
 // numbered accordion rows on the right. Shared across service pages.
-export default function FaqSection({ eyebrow = "Common Questions", title, copy, faqs }) {
+export default function FaqSection({ eyebrow = "Common Questions", title, copy, faqs, tone = "primary" }) {
   const [openIdx, setOpenIdx] = useState(0);
 
   // FAQPage structured data — this is what search and AI answer engines lift
@@ -25,7 +25,7 @@ export default function FaqSection({ eyebrow = "Common Questions", title, copy, 
   };
 
   return (
-    <section className="softles-section-primary" id="faq">
+    <section className={tone === "secondary" ? "softles-section-secondary" : "softles-section-primary"} id="faq">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

@@ -109,6 +109,7 @@ const benefits = [
 ];
 
 const faqs = [
+  { q: "How much time can automation save?", a: "It depends on how often a task happens and how long it takes by hand. A five-minute task done forty times a day is over three hours of someone's day. When we map your process, we list each task with how often it runs, so you can see where the time goes before deciding what to automate." },
   { q: "What's the difference between automation and AI automation?", a: "Automation follows fixed rules: when a form is submitted, add it to the CRM and send a WhatsApp message. AI automation adds a step that reads or writes, like understanding a customer's question or sorting an enquiry. Most businesses start with rules and add AI only where it saves real time." },
   { q: "Which tools do you build with?", a: "Mostly n8n, Zapier and Make, plus custom code when a workflow needs it. We connect CRMs like Zoho and HubSpot, payment gateways like Razorpay and Stripe, Gmail and Outlook, Google Sheets, and WhatsApp through providers like AiSensy and SandeshSetu." },
   { q: "Can you automate WhatsApp messages?", a: "Yes. We use the official WhatsApp Business API through approved providers, with Meta-approved templates for outgoing messages, so your number stays in good standing." },
@@ -121,23 +122,31 @@ export default function AutomationsPage() {
     <main className="bg-page overflow-x-hidden">
       <EditorialHero
         variant="integrations"
-        eyebrow="Business Automation"
-        thin="We automate"
-        name="the busywork"
-        mid="so your team can"
-        fillWord="focus."
-        sub="Leads, bookings, reminders, payments, invoices and WhatsApp follow-ups, running on their own. Rule-based workflows first, AI where a step needs judgement."
+        eyebrow="Automations · For saving time"
+        thin="We build"
+        name="automations"
+        mid="that save you"
+        fillWord="time."
+        sub="Hand the repetitive work to software and get your team's hours back. Leads, bookings, reminders, payments, invoices and WhatsApp follow-ups, running on their own."
         projectsLabel="See our automations"
       />
       <ProjectsSection
         tone="primary"
         eyebrow="Featured Work"
-        title="Automations running today"
-        copy="Real workflows and products that handle enquiries, payments and messages every day."
+        title="Automations saving time today"
+        copy="Real workflows and products that handle enquiries, payments and messages every day, so nobody has to."
         slugs={["iwish-automation", "sandeshsetu", "arttech-lms"]}
       />
-      <LinkCardsSection
+      <FeatureListSection
         tone="secondary"
+        id="what-we-automate"
+        eyebrow="Where the Time Goes"
+        title="The work that shouldn't need a person"
+        copy="Automations are for saving time. These are the repetitive hand-offs we take off teams' plates most often."
+        items={automate}
+      />
+      <LinkCardsSection
+        tone="primary"
         id="services"
         eyebrow="Two Ways We Automate"
         title="Rules, AI, or both"
@@ -145,20 +154,12 @@ export default function AutomationsPage() {
         cards={kinds}
       />
       <ComparisonSection
-        tone="primary"
+        tone="secondary"
         eyebrow="Compare"
         title="Which kind of automation do you need?"
         copy="A quick side-by-side. Many projects use both: rules for the flow, AI for one or two steps."
         columns={compareColumns}
         rows={compareRows}
-      />
-      <FeatureListSection
-        tone="secondary"
-        id="what-we-automate"
-        eyebrow="What We Automate"
-        title="The work that shouldn't need a person"
-        copy="The hand-offs we automate most often."
-        items={automate}
       />
       <ProcessSection
         tone="primary"
