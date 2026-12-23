@@ -53,6 +53,13 @@ export default function RouteLoader() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // The inline script in the layout hid the server-rendered overlay before
+  // first paint on pages already seen in this tab. Once React has dropped (or
+  // kept) the overlay, lift that rule so later overlays can show.
+  useEffect(() => {
+    if (!overlay || overlay.id !== 0) document.documentElement.classList.remove("sl-preloaded");
+  }, [overlay]);
+
   // Route committed → finish the bar.
   useEffect(() => {
     setPending(false);
@@ -107,15 +114,17 @@ export default function RouteLoader() {
 
       {overlay &&
         (overlay.path === "/" ? (
-          <BrandPreloader key={overlay.id} ready={ready} onDone={clear} />
+          <BrandPreloader key={overlay.id} ready={ready} onDone={clear} fromPageStart={overlay.id === 0} />
         ) : (
-          <LandingPreloader key={overlay.id} pathname={overlay.path} ready={ready} onDone={clear} />
+          <LandingPreloader key={overlay.id} pathname={overlay.path} ready={ready} onDone={clear} fromPageStart={overlay.id === 0} />
         ))}
     </>
   );
 }
 
-function LandingPreloader({ pathname, ready, onDone }) {
+function LandingPreloader({ pathname, ready, onDone, fromPageStart }) {
   const copy = preloaderCopy(pathname);
-  return copy ? <PagePreloader eyebrow={copy.eyebrow} title={copy.title} ready={ready} onDone={onDone} /> : null;
+  return copy ? (
+    <PagePreloader eyebrow={copy.eyebrow} title={copy.title} ready={ready} onDone={onDone} fromPageStart={fromPageStart} />
+  ) : null;
 }
