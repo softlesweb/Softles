@@ -28,11 +28,15 @@ const railItems = [
     { src: "/logo_5.png", lightSrc: "/logo_5_light.png" },
     { src: "/logo_6.png" },
     { name: "Umang Aatray" },
+    { src: "/the_unstable_table.png", chip: true },
     { src: "/logo_7.png" },
+    { src: "/cocomiles.png", lightSrc: "/cocomiles_light.png" },
     { src: "/ayla_solutions.png", chip: true },
     { src: "/logo_8.png", invert: true },
     { name: "Tuitionly" },
+    { src: "/soul_wellness.png", chip: true },
     { src: "/logo_9.png" },
+    { src: "/iwish_academy.png", chip: true },
 ];
 
 const EASE = [0.22, 1, 0.36, 1];

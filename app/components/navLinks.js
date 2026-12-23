@@ -1,6 +1,5 @@
 // Main navigation, shared by the desktop header and the mobile menu.
 export const navLinks = [
-    { label: "Design", href: "/design-prototyping" },
     {
         label: "Websites",
         href: "/websites",
@@ -21,5 +20,13 @@ export const navLinks = [
             { label: "Integrations & Automation", href: "/integrations-automation", desc: "Connect your tools and automate the handoffs" },
         ],
     },
-    { label: "Blog", href: "/blog" },
+    {
+        // No page of its own: a menu that only opens its links.
+        label: "More",
+        children: [
+            { label: "Design & Prototyping", href: "/design-prototyping", desc: "Clickable, user-tested screens before you build" },
+            { label: "Our work", href: "/work", desc: "Websites, apps and automations we've shipped" },
+            { label: "Blog", href: "/blog", desc: "Guides and notes from our projects" },
+        ],
+    },
 ];

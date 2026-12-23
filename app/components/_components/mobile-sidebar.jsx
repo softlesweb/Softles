@@ -3,6 +3,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { navLinks } from "../navLinks";
+
+// Services get the big rows; the "More" menu's links join the small chips below.
+const serviceLinks = navLinks.filter((l) => l.href);
+const moreLinks = navLinks.filter((l) => !l.href).flatMap((l) => l.children);
 import { openQueryForm } from "./QueryDialog";
 
 import {
@@ -24,7 +28,7 @@ export const MobileSidebar = () => {
     const [expanded, setExpanded] = useState(null);
 
     useEffect(() => {
-        if (open) setExpanded(navLinks.find((l) => l.children && inGroup(l, pathname))?.label ?? null);
+        if (open) setExpanded(serviceLinks.find((l) => l.children && inGroup(l, pathname))?.label ?? null);
     }, [open, pathname]);
 
     const close = () => setOpen(false);
@@ -68,7 +72,7 @@ export const MobileSidebar = () => {
                 <nav aria-label="Main" className="flex-1 overflow-y-auto px-6 pb-6">
                     <p className="pt-6 pb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-dim">Services</p>
                     <ul>
-                        {navLinks.map((link) => {
+                        {serviceLinks.map((link) => {
                             const active = inGroup(link, pathname);
                             if (!link.children) {
                                 return (
@@ -143,11 +147,11 @@ export const MobileSidebar = () => {
                         })}
                     </ul>
 
-                    <p className="pt-8 pb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-dim">Company</p>
+                    <p className="pt-8 pb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-dim">More</p>
                     <ul className="flex flex-wrap gap-2">
                         {[
+                            ...moreLinks.map(({ label, href }) => ({ label: label === "Design & Prototyping" ? "Design" : label, href })),
                             { label: "About us", href: "/#about", section: "about" },
-                            { label: "Our work", href: "/work" },
                             { label: "Contact", href: "/#book-call", section: "book-call" },
                         ].map((l) => (
                             <li key={l.label}>
