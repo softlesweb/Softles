@@ -225,13 +225,17 @@ export default function Navbar() {
                         </nav>
 
                         {/* Theme toggle + CTA pinned right */}
-                        <ThemeToggle className="hidden lg:flex ml-auto mr-3" />
+                        <ThemeToggle className="hidden lg:flex ml-auto mr-2 xl:mr-3" />
+                        {/* Same spinning-border pill as "Book a Discovery Call" */}
                         <button
                             type="button"
                             onClick={() => openQueryForm("Header button")}
-                            className="hidden lg:inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-full px-4 xl:px-5 mr-3 text-sm font-medium text-mute shadow-[inset_0_0_0_1px_var(--btn-ring)] transition duration-300 hover:bg-raise hover:text-ink hover:shadow-[inset_0_0_0_1px_#FF4D57]"
+                            className="hidden lg:inline-flex relative h-10 shrink-0 mr-2 xl:mr-3 overflow-hidden rounded-full p-[1px] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                         >
-                            Send a Query
+                            <span className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]" />
+                            <span className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-[14px] xl:px-[20px] py-[5px] text-sm font-medium text-white backdrop-blur-3xl whitespace-nowrap">
+                                Send a Query
+                            </span>
                         </button>
                         <Link
                             href="/#book-call"
@@ -240,7 +244,7 @@ export default function Navbar() {
                         >
                             <button className="relative inline-flex h-10 overflow-hidden rounded-full p-[1px] focus:outline-none">
                                 <span className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]" />
-                                <span className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-[20px] py-[5px] text-sm font-medium text-white backdrop-blur-3xl whitespace-nowrap">
+                                <span className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-[14px] xl:px-[20px] py-[5px] text-sm font-medium text-white backdrop-blur-3xl whitespace-nowrap">
                                     Book a Discovery Call
                                 </span>
                             </button>
@@ -250,9 +254,12 @@ export default function Navbar() {
                         <button
                             type="button"
                             onClick={() => openQueryForm("Header button (mobile)")}
-                            className="lg:hidden inline-flex h-9 items-center rounded-full px-4 text-xs font-semibold text-mute shadow-[inset_0_0_0_1px_var(--btn-ring)] transition duration-300 hover:text-ink hover:shadow-[inset_0_0_0_1px_#FF4D57]"
+                            className="lg:hidden relative inline-flex h-9 shrink-0 overflow-hidden rounded-full p-[1px] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                         >
-                            Query
+                            <span className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]" />
+                            <span className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-4 text-xs font-medium text-white backdrop-blur-3xl whitespace-nowrap">
+                                Query
+                            </span>
                         </button>
                         <ThemeToggle className="lg:hidden" />
                         <MobileSidebar />
