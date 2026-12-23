@@ -1,4 +1,4 @@
-import { Code2, ShoppingBag, PenTool, Smartphone, Search, Gauge, BarChart3, Accessibility, ShieldCheck, GraduationCap, LifeBuoy, Layers } from "lucide-react";
+import { Code2, ShoppingBag, PenTool, Smartphone, Search, Gauge, BarChart3, Accessibility, ShieldCheck, GraduationCap, LifeBuoy, Layers, BadgeCheck, MessageCircle, Clock, MapPin } from "lucide-react";
 import Footer from "../components/Footer";
 import ContactSection from "../components/ContactSection";
 import EditorialHero from "../components/_components/EditorialHero";
@@ -27,6 +27,16 @@ export const metadata = {
 
 const i20 = { size: 20, strokeWidth: 2 };
 const i22 = { size: 22, strokeWidth: 2 };
+
+// What a website does for a business: the page is built around this.
+const presence = [
+  { icon: <Search {...i20} />, title: "Found when people search", desc: "Customers look you up before they call. A fast, well-structured site puts you in Google results for what you do and where you are." },
+  { icon: <BadgeCheck {...i20} />, title: "A first impression that builds trust", desc: "Your website is often the first thing people see. A professional one tells them you're established before you say a word." },
+  { icon: <MessageCircle {...i20} />, title: "Enquiries, not just visits", desc: "Clear calls to action, quick forms and WhatsApp buttons turn interest into leads you can follow up." },
+  { icon: <Clock {...i20} />, title: "Open when you're not", desc: "Your website answers questions, shows your work and takes enquiries at any hour, every day of the year." },
+  { icon: <MapPin {...i20} />, title: "One place you control", desc: "Services, work, reviews and contact details in one place that's yours, not scattered across social profiles you don't own." },
+  { icon: <Smartphone {...i20} />, title: "Right on every screen", desc: "Most people will find you on their phone. Your presence has to look and work just as well there as on a laptop." },
+];
 
 const builds = [
   {
@@ -127,6 +137,7 @@ const benefits = [
 ];
 
 const faqs = [
+  { q: "Why does my business need a website?", a: "Because it's your online presence: the place people check before they call, visit or buy. Social profiles and marketplace listings help, but you don't control them. A website you own puts your services, work, reviews and contact details in one trusted place, shows up on Google, and takes enquiries around the clock." },
   { q: "Which platform should I choose: custom, Shopify or WordPress?", a: "If you mainly sell products online, Shopify is usually the best choice. If you publish a lot of content and want the easiest editing, WordPress fits well. If you need a unique design, the fastest possible site, or plan to add app-like features later, a custom Next.js build is the right call. On a discovery call we'll look at your goals, budget and team, and recommend one, with reasons." },
   { q: "How much does a website cost?", a: "It depends on the number of pages, custom features, integrations and content. A focused marketing site costs far less than a large store or a custom build with a CMS. After a short call we send a fixed quote with a clear scope, so there are no surprises later." },
   { q: "How long does it take to build a website?", a: "Most websites take 3–8 weeks from kickoff to launch. Custom builds with more features take 4–10 weeks. The biggest factor is usually how quickly content and feedback come back, and we plan the timeline around that with you." },
@@ -140,31 +151,39 @@ export default function WebsitesPage() {
     <main className="bg-page overflow-x-hidden">
       <EditorialHero
         variant="websites"
-        eyebrow="Website Design & Development"
+        eyebrow="Websites · For your online presence"
         thin="We build"
         name="websites"
-        mid="that bring in"
-        fillWord="business."
-        sub="Custom-coded sites, Shopify stores and WordPress builds: fast, SEO-ready, and easy for your team to run. We help you pick the right platform first."
+        mid="for your"
+        fillWord="online presence."
+        sub="Your website is where customers find you, trust you and get in touch. Custom-coded sites, Shopify stores and WordPress builds: fast, SEO-ready, and easy for your team to run."
         projectsLabel="See our websites"
       />
       <ProjectsSection
         tone="primary"
         eyebrow="Featured Work"
-        title="Websites we've launched"
-        copy="Live sites across healthcare, e-commerce, legal and education. Switch between desktop and mobile, and flip through the pages."
+        title="Online presence we've built"
+        copy="Live sites for businesses in healthcare, travel, wellness, e-commerce and education. Switch between desktop and mobile, and flip through the pages."
         slugs={["ssf-global", "the-unstable-table", "cocomiles", "brunswick-fur-food", "soul-wellness", "arttech-institute"]}
       />
-      <LinkCardsSection
+      <FeatureListSection
         tone="secondary"
+        id="online-presence"
+        eyebrow="Why a Website"
+        title="Your website is your online presence"
+        copy="It's where customers find you, check you out and decide to get in touch. Here's what a good one does for your business."
+        items={presence}
+      />
+      <LinkCardsSection
+        tone="primary"
         id="services"
         eyebrow="Three Ways We Build"
-        title="Pick the build that fits your business"
+        title="Three ways to build your online presence"
         copy="Every business needs something different from its website. These are the three platforms we build on every day."
         cards={builds}
       />
       <ComparisonSection
-        tone="primary"
+        tone="secondary"
         eyebrow="Compare Platforms"
         title="Which one is right for you?"
         copy="A quick side-by-side. Not sure yet? That's what the discovery call is for."
@@ -172,26 +191,26 @@ export default function WebsitesPage() {
         rows={compareRows}
       />
       <FeatureListSection
-        tone="secondary"
+        tone="primary"
         id="included"
         eyebrow="Included Every Time"
-        title="What every website includes"
+        title="Everything your online presence needs"
         copy="Whichever platform you choose, these come as standard."
         items={included}
       />
       <ProcessSection
-        tone="primary"
+        tone="secondary"
         title="How we build your website"
         copy="A clear, five-step process, with something you can see and review at every stage."
         steps={steps}
       />
       <BenefitsSection
-        tone="secondary"
+        tone="primary"
         title="Why build with SoftLes"
-        copy="We combine design, development and platform know-how, so your website looks right, works fast and actually gets used."
+        copy="We combine design, development and platform know-how, so your online presence looks right, works fast and brings in business."
         items={benefits}
       />
-      <FaqBlock copy="Answers to what most people ask before starting a website project." faqs={faqs} />
+      <FaqBlock tone="secondary" copy="Answers to what most people ask before starting a website project." faqs={faqs} />
       <ContactSection />      <Footer />
     </main>
   );

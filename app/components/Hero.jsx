@@ -212,7 +212,7 @@ export default function Hero() {
                             className="hero-reveal mt-6 text-base lg:text-lg leading-relaxed text-mute"
                             style={{ maxWidth: "50ch" }}
                         >
-                            Custom, Shopify and WordPress websites, web apps, AI automations, and the integrations that connect your tools and keep your business running. Fixed pricing agreed upfront, and support that continues after launch.
+                            Custom, Shopify and WordPress websites, web apps, AI automations, and the integrations that connect your tools and keep your business running.
                         </motion.p>
 
                         <motion.div
