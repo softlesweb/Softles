@@ -1,5 +1,6 @@
 import localFont from "next/font/local";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import "@softles/reviews/styles.css";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import WhatsAppFab from "./components/_components/WhatsAppFab";

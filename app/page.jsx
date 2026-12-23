@@ -7,6 +7,7 @@ import OurServicesSection from "./components/OurServicesSection";
 import OurApproachSection from "./components/OurApproachSection";
 import StatementSection from "./components/StatementSection";
 // import TestimonialsSection from "./components/TestimonialsSection";
+import GoogleReviewsSection from "./components/GoogleReviewsSection";
 import ContactSection from "./components/ContactSection";
 import OurTeamSection from "./components/OurTeamSection";
 
@@ -25,6 +26,7 @@ export default function Home() {
       {/* <IndustriesSection /> */}
       <OurApproachSection />
       {/* <TestimonialsSection /> */}
+      <GoogleReviewsSection />
       <OurTeamSection />
       <ContactSection />
       <Footer />
