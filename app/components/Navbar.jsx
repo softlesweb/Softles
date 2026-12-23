@@ -121,7 +121,7 @@ export default function Navbar() {
                 className={`absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-ink/[0.14] to-transparent transition-opacity duration-500 ${scrolled ? "opacity-100" : "opacity-0"}`}
             />
 
-                {/* Bar content: logo + menu left, CTA right */}
+                {/* Bar content: logo left, menu centre, CTA right */}
                 <div className="service-page-container flex items-center h-[60px] lg:h-[64px]">
                         <Link href="/" className="shrink-0 flex items-center">
                             <span
@@ -132,11 +132,8 @@ export default function Navbar() {
                             </span>
                         </Link>
 
-                        {/* Divider */}
-                        <span aria-hidden="true" className="hidden lg:block h-5 w-px bg-ink/[0.09] ml-6 mr-2" />
-
-                        {/* Nav links with sliding highlight, next to logo */}
-                        <nav className="hidden lg:block mx-2">
+                        {/* Nav links with sliding highlight, centred between logo and CTAs */}
+                        <nav className="hidden lg:flex flex-1 justify-center mx-4">
                             <ul
                                 ref={listRef}
                                 onMouseLeave={hideHighlight}
@@ -177,22 +174,34 @@ export default function Navbar() {
                                     }
                                     return (
                                         <li key={link.label} className="relative group/dd">
-                                            <Link
-                                                href={link.href}
-                                                onMouseEnter={moveHighlight}
-                                                aria-current={pathname === link.href ? "page" : undefined}
-                                                aria-haspopup="true"
-                                                className={linkClass}
-                                            >
-                                                {link.label}
-                                                <ChevronDown className="h-3.5 w-3.5 opacity-70 transition-transform duration-300 group-hover/dd:rotate-180 group-focus-within/dd:rotate-180" />
-                                            </Link>
+                                            {link.href ? (
+                                                <Link
+                                                    href={link.href}
+                                                    onMouseEnter={moveHighlight}
+                                                    aria-current={pathname === link.href ? "page" : undefined}
+                                                    aria-haspopup="true"
+                                                    className={linkClass}
+                                                >
+                                                    {link.label}
+                                                    <ChevronDown className="h-3.5 w-3.5 opacity-70 transition-transform duration-300 group-hover/dd:rotate-180 group-focus-within/dd:rotate-180" />
+                                                </Link>
+                                            ) : (
+                                                <button
+                                                    type="button"
+                                                    onMouseEnter={moveHighlight}
+                                                    aria-haspopup="true"
+                                                    className={linkClass}
+                                                >
+                                                    {link.label}
+                                                    <ChevronDown className="h-3.5 w-3.5 opacity-70 transition-transform duration-300 group-hover/dd:rotate-180 group-focus-within/dd:rotate-180" />
+                                                </button>
+                                            )}
                                             {/* Dropdown: opens on hover and on keyboard focus */}
                                             <div className="invisible absolute left-1/2 top-full z-10 -translate-x-1/2 pt-3 opacity-0 translate-y-1 transition-all duration-200 group-hover/dd:visible group-hover/dd:opacity-100 group-hover/dd:translate-y-0 group-focus-within/dd:visible group-focus-within/dd:opacity-100 group-focus-within/dd:translate-y-0">
                                                 <div className="w-[330px] rounded-2xl border border-line bg-panel p-2 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
                                                     <ul className="flex flex-col">
                                                         {link.children.map((child) => {
-                                                            const childActive = pathname === child.href;
+                                                            const childActive = pathname === child.href || (!link.href && pathname?.startsWith(`${child.href}/`));
                                                             return (
                                                                 <li key={child.href}>
                                                                     <Link
@@ -208,14 +217,16 @@ export default function Navbar() {
                                                             );
                                                         })}
                                                     </ul>
-                                                    <Link
-                                                        href={link.href}
-                                                        onClick={(e) => e.currentTarget.blur()}
-                                                        className="mt-1 flex items-center justify-between rounded-xl border-t border-line px-4 py-3 text-xs font-semibold text-mute transition-colors hover:text-ink"
-                                                    >
-                                                        {link.allLabel || `All ${link.label.toLowerCase()}`}
-                                                        <ArrowRight className="h-3.5 w-3.5" />
-                                                    </Link>
+                                                    {link.href && (
+                                                        <Link
+                                                            href={link.href}
+                                                            onClick={(e) => e.currentTarget.blur()}
+                                                            className="mt-1 flex items-center justify-between rounded-xl border-t border-line px-4 py-3 text-xs font-semibold text-mute transition-colors hover:text-ink"
+                                                        >
+                                                            {link.allLabel || `All ${link.label.toLowerCase()}`}
+                                                            <ArrowRight className="h-3.5 w-3.5" />
+                                                        </Link>
+                                                    )}
                                                 </div>
                                             </div>
                                         </li>

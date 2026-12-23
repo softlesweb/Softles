@@ -100,7 +100,22 @@ export default function WorkShowcase() {
     return () => clearTimeout(id);
   }, [index, cycle, paused]);
 
-  // Keep the active name pill in view on small screens.
+  // Fade whichever edge of the pill row has more pills hidden past it.
+  const [navEdges, setNavEdges] = useState({ start: false, end: false });
+  const updateNavEdges = () => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const start = nav.scrollLeft > 4;
+    const end = nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 4;
+    setNavEdges((e) => (e.start === start && e.end === end ? e : { start, end }));
+  };
+  useEffect(() => {
+    updateNavEdges();
+    window.addEventListener("resize", updateNavEdges);
+    return () => window.removeEventListener("resize", updateNavEdges);
+  }, []);
+
+  // Keep the active name pill in view when the row scrolls.
   useEffect(() => {
     const nav = navRef.current;
     const btn = nav?.children[index];
@@ -126,7 +141,7 @@ export default function WorkShowcase() {
         </motion.p>
 
         {/* Project name navigation — full width, click to jump */}
-        <motion.div ref={navRef} variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-40px" }} custom={3} className="mt-5 flex w-full gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <motion.div ref={navRef} variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-40px" }} custom={3} onScroll={updateNavEdges} style={{ maskImage: `linear-gradient(to right, ${navEdges.start ? "transparent, black 48px" : "black, black"}, ${navEdges.end ? "black calc(100% - 48px), transparent" : "black, black"})`, WebkitMaskImage: `linear-gradient(to right, ${navEdges.start ? "transparent, black 48px" : "black, black"}, ${navEdges.end ? "black calc(100% - 48px), transparent" : "black, black"})` }} className="relative mt-5 flex w-full gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {projects.map((p, i) => (
             <button
               key={p.slug}
@@ -134,7 +149,7 @@ export default function WorkShowcase() {
                 setCycle((c) => c + 1);
                 slideTo(i);
               }}
-              className={`relative overflow-hidden shrink-0 lg:flex-1 whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-bold border transition-colors ${
+              className={`relative overflow-hidden shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-bold border transition-colors ${
                 index === i
                   ? "border-brand text-ink bg-brand/25"
                   : "bg-transparent border-line text-mute hover:border-brand/50 hover:text-ink"
