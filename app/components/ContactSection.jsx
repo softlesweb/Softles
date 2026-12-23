@@ -7,10 +7,14 @@ import { enter, fadeIn, viewportOnce } from "./_components/motion-presets";
 import Separator from "@/public/Separator.png";
 import React, { useState } from "react";
 import { trackEvent } from "@/lib/gtag";
+import { usePathname } from "next/navigation";
 
 const PHONE_DISPLAY = "+91 89540 00202";
 
+// Shown on the homepage and at the end of every service page, so a visitor can
+// get in touch without leaving the page they're reading.
 export default function ContactSection() {
+    const pathname = usePathname() || "/";
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [phone, setPhone] = useState("");
@@ -28,11 +32,18 @@ export default function ContactSection() {
             const res = await fetch("/api/contact", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ name, email, phone, message }),
+                body: JSON.stringify({
+                    name,
+                    email,
+                    phone,
+                    message,
+                    // The team email says which page the form was filled in on.
+                    source: pathname === "/" ? "Website contact form" : `Contact form (${pathname})`,
+                }),
             });
             if (!res.ok) throw new Error("Request failed");
             setStatus("sent");
-            trackEvent("generate_lead", { source: "contact_form", page: "home" });
+            trackEvent("generate_lead", { source: "contact_form", page: pathname === "/" ? "home" : pathname });
             setName("");
             setEmail("");
             setPhone("");

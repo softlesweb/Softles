@@ -6,14 +6,9 @@ import { usePathname } from "next/navigation";
 import { MobileSidebar } from "./_components/mobile-sidebar";
 import { openQueryForm } from "./_components/QueryDialog";
 import { useEffect, useState, useRef } from "react";
+import { ChevronDown, ArrowRight } from "lucide-react";
+import { navLinks } from "./navLinks";
 
-const navLinks = [
-    { label: "Design", href: "/design-prototyping" },
-    { label: "WordPress", href: "/wordpress-development" },
-    { label: "Shopify", href: "/shopify-development" },
-    { label: "Integrations", href: "/integrations-automation" },
-    { label: "Blog", href: "/blog" },
-];
 
 function ThemeToggle({ className = "" }) {
     const [theme, setTheme] = useState("dark");
@@ -94,7 +89,10 @@ export default function Navbar() {
         }
     };
 
-    const isActive = (href) => pathname === href || pathname?.startsWith(`${href}/`);
+    const isActive = (link) =>
+        [link, ...(link.children || [])].some(
+            ({ href }) => pathname === href || pathname?.startsWith(`${href}/`)
+        );
 
     const moveHighlight = (e) => {
         const list = listRef.current;
@@ -158,20 +156,68 @@ export default function Navbar() {
                                     }}
                                 />
                                 {navLinks.map((link) => {
-                                    const active = isActive(link.href);
+                                    const active = isActive(link);
+                                    const linkClass = `relative flex items-center gap-1 whitespace-nowrap px-3 xl:px-4 py-2 rounded-full transition-colors duration-200
+                                                ${active
+                                                    ? "text-ink bg-ink/[0.08]"
+                                                    : "text-mute hover:text-ink"}`;
+                                    if (!link.children) {
+                                        return (
+                                            <li key={link.label} className="relative">
+                                                <Link
+                                                    href={link.href}
+                                                    onMouseEnter={moveHighlight}
+                                                    aria-current={active ? "page" : undefined}
+                                                    className={linkClass}
+                                                >
+                                                    {link.label}
+                                                </Link>
+                                            </li>
+                                        );
+                                    }
                                     return (
-                                        <li key={link.label} className="relative">
+                                        <li key={link.label} className="relative group/dd">
                                             <Link
                                                 href={link.href}
                                                 onMouseEnter={moveHighlight}
-                                                aria-current={active ? "page" : undefined}
-                                                className={`relative block px-4 py-2 rounded-full transition-colors duration-200
-                                                ${active
-                                                    ? "text-ink bg-ink/[0.08]"
-                                                    : "text-mute hover:text-ink"}`}
+                                                aria-current={pathname === link.href ? "page" : undefined}
+                                                aria-haspopup="true"
+                                                className={linkClass}
                                             >
                                                 {link.label}
+                                                <ChevronDown className="h-3.5 w-3.5 opacity-70 transition-transform duration-300 group-hover/dd:rotate-180 group-focus-within/dd:rotate-180" />
                                             </Link>
+                                            {/* Dropdown: opens on hover and on keyboard focus */}
+                                            <div className="invisible absolute left-1/2 top-full z-10 -translate-x-1/2 pt-3 opacity-0 translate-y-1 transition-all duration-200 group-hover/dd:visible group-hover/dd:opacity-100 group-hover/dd:translate-y-0 group-focus-within/dd:visible group-focus-within/dd:opacity-100 group-focus-within/dd:translate-y-0">
+                                                <div className="w-[330px] rounded-2xl border border-line bg-panel p-2 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+                                                    <ul className="flex flex-col">
+                                                        {link.children.map((child) => {
+                                                            const childActive = pathname === child.href;
+                                                            return (
+                                                                <li key={child.href}>
+                                                                    <Link
+                                                                        href={child.href}
+                                                                        onClick={(e) => e.currentTarget.blur()}
+                                                                        aria-current={childActive ? "page" : undefined}
+                                                                        className={`group/item flex flex-col gap-0.5 rounded-xl px-4 py-3 transition-colors duration-200 ${childActive ? "bg-ink/[0.07]" : "hover:bg-ink/[0.05]"}`}
+                                                                    >
+                                                                        <span className={`text-sm font-semibold ${childActive ? "text-brand" : "text-ink group-hover/item:text-brand"} transition-colors`}>{child.label}</span>
+                                                                        <span className="text-xs font-normal text-dim">{child.desc}</span>
+                                                                    </Link>
+                                                                </li>
+                                                            );
+                                                        })}
+                                                    </ul>
+                                                    <Link
+                                                        href={link.href}
+                                                        onClick={(e) => e.currentTarget.blur()}
+                                                        className="mt-1 flex items-center justify-between rounded-xl border-t border-line px-4 py-3 text-xs font-semibold text-mute transition-colors hover:text-ink"
+                                                    >
+                                                        {link.allLabel || `All ${link.label.toLowerCase()}`}
+                                                        <ArrowRight className="h-3.5 w-3.5" />
+                                                    </Link>
+                                                </div>
+                                            </div>
                                         </li>
                                     );
                                 })}

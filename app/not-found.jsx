@@ -44,9 +44,9 @@ export default function NotFound() {
           <nav aria-label="Services" className="mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm">
             {[
               ["Design & Prototyping", "/design-prototyping"],
-              ["WordPress", "/wordpress-development"],
-              ["Shopify", "/shopify-development"],
-              ["Integrations & Automation", "/integrations-automation"],
+              ["Websites", "/websites"],
+              ["Web Apps", "/web-apps"],
+              ["Automations", "/automations"],
             ].map(([label, href]) => (
               <Link key={href} href={href} className="text-mute border-b border-line pb-0.5 transition-colors hover:text-ink hover:border-brand">
                 {label}

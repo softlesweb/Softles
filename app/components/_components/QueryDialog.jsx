@@ -4,12 +4,14 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
+import QueryForm, { useQueryForm } from "./QueryForm";
 
 // Quick-query pop-up. Mounted once in the root layout and opened by:
 //   - openQueryForm() from any button (header, mobile menu)
 //   - a link with ?query in the URL, e.g. https://softles.in/?query or the
 //     short https://softles.in/query (redirects here), handy for QR codes.
 //     Add ?src=<label> to tag where the visitor came from (e.g. /query?src=qr).
+// The same form also lives on its own page at /book.
 
 const OPEN_EVENT = "softles:open-query";
 const URL_PARAMS = ["query", "src"];
@@ -18,24 +20,21 @@ export function openQueryForm(source = "Header button") {
     window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: { source } }));
 }
 
-const fieldClass =
-    "w-full bg-page border border-line hover:border-line-2 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15 transition-colors duration-200 text-ink placeholder-dim rounded-lg px-4 py-3 text-sm";
-
-const emptyForm = { name: "", phone: "", organization: "", message: "", website: "" };
-
 export default function QueryDialog() {
     const pathname = usePathname();
     const [open, setOpen] = useState(false);
     const [source, setSource] = useState("Header button");
-    const [form, setForm] = useState(emptyForm);
-    const [status, setStatus] = useState("idle"); // idle | sending | sent | error
-    const [error, setError] = useState("");
+    const q = useQueryForm();
+    const { reset } = q;
 
-    const show = useCallback((src) => {
-        setSource(src);
-        setStatus((s) => (s === "sent" ? "idle" : s));
-        setOpen(true);
-    }, []);
+    const show = useCallback(
+        (src) => {
+            setSource(src);
+            reset();
+            setOpen(true);
+        },
+        [reset]
+    );
 
     // Open from buttons anywhere on the site.
     useEffect(() => {
@@ -61,28 +60,6 @@ export default function QueryDialog() {
             URL_PARAMS.forEach((p) => url.searchParams.delete(p));
             window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
         }
-        if (status === "sent") setForm(emptyForm);
-    };
-
-    const update = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
-
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setStatus("sending");
-        setError("");
-        try {
-            const res = await fetch("/api/query", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ ...form, source }),
-            });
-            const data = await res.json().catch(() => ({}));
-            if (!res.ok) throw new Error(data.error || "Something went wrong. Please try again.");
-            setStatus("sent");
-        } catch (err) {
-            setError(err.message);
-            setStatus("error");
-        }
     };
 
     return (
@@ -99,61 +76,14 @@ export default function QueryDialog() {
                         <X size={16} />
                     </Dialog.Close>
 
-                    {status === "sent" ? (
-                        <div className="flex flex-col items-center justify-center gap-3 py-8 text-center">
-                            <div className="flex h-14 w-14 items-center justify-center rounded-full border border-brand/40 bg-brand/12 text-brand">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M20 6 9 17l-5-5" />
-                                </svg>
-                            </div>
-                            <Dialog.Title className="text-xl font-bold text-ink">Thanks, {form.name.split(" ")[0]}!</Dialog.Title>
-                            <Dialog.Description className="max-w-sm text-sm text-mute">
-                                We&apos;ve got your query. Check WhatsApp for a message from us — we&apos;ll get back to you shortly.
-                            </Dialog.Description>
-                            <Dialog.Close className="softles-secondary-button mt-3 !py-2.5 !text-sm">Close</Dialog.Close>
-                        </div>
-                    ) : (
-                        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-                            <div className="pr-10">
-                                <Dialog.Title className="text-xl sm:text-2xl font-bold text-ink">Send us a query</Dialog.Title>
-                                <Dialog.Description className="mt-1.5 text-sm text-mute">
-                                    Tell us what you need. We&apos;ll reply on WhatsApp.
-                                </Dialog.Description>
-                            </div>
-
-                            <label className="sr-only" htmlFor="q-name">Name</label>
-                            <input id="q-name" type="text" autoComplete="name" placeholder="Your name *" required maxLength={100}
-                                value={form.name} onChange={update("name")} className={fieldClass} />
-
-                            <label className="sr-only" htmlFor="q-phone">WhatsApp number</label>
-                            <input id="q-phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="WhatsApp number *" required maxLength={30}
-                                pattern="[0-9+()\-\s]{10,}" title="Enter a valid phone number, with country code if outside India"
-                                value={form.phone} onChange={update("phone")} className={fieldClass} />
-
-                            <label className="sr-only" htmlFor="q-org">Organization</label>
-                            <input id="q-org" type="text" autoComplete="organization" placeholder="Organization" maxLength={150}
-                                value={form.organization} onChange={update("organization")} className={fieldClass} />
-
-                            <label className="sr-only" htmlFor="q-message">Your query</label>
-                            <textarea id="q-message" placeholder="Your query *" rows={4} required maxLength={2000}
-                                value={form.message} onChange={update("message")} className={`${fieldClass} resize-none`} />
-
-                            {/* Honeypot for bots — hidden from people and screen readers. */}
-                            <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"
-                                value={form.website} onChange={update("website")} className="absolute -left-[9999px] h-0 w-0 opacity-0" />
-
-                            <button type="submit" disabled={status === "sending"}
-                                className="softles-primary-button mt-1 w-full justify-center disabled:cursor-not-allowed disabled:opacity-80 disabled:hover:translate-y-0">
-                                {status === "sending" ? "Sending…" : "Send query"}
-                            </button>
-                            {status === "error" && (
-                                <p role="alert" className="text-center text-xs text-brand">{error}</p>
-                            )}
-                            <p className="text-center text-xs text-dim">
-                                By sending, you agree to receive a WhatsApp reply from SoftLes about your query.
-                            </p>
-                        </form>
-                    )}
+                    <QueryForm
+                        q={q}
+                        source={source}
+                        Title={Dialog.Title}
+                        Description={Dialog.Description}
+                        headerClassName="pr-10"
+                        doneAction={<Dialog.Close className="softles-secondary-button mt-3 !py-2.5 !text-sm">Close</Dialog.Close>}
+                    />
                 </Dialog.Content>
             </Dialog.Portal>
         </Dialog.Root>

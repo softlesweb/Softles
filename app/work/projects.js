@@ -228,6 +228,198 @@ export const projects = [
       { label: "IB curriculum", d: "/work/tuitionly-p1-d.jpg", m: "/work/tuitionly-p1-m.jpg", dW: 1100, dH: 3317, mW: 440, mH: 7239 },
     ],
   },
+  {
+    slug: "the-unstable-table",
+    name: "The Unstable Table",
+    category: "Website",
+    stack: "Next.js + Sanity",
+    year: "2026",
+    url: "https://theunstabletable.in/",
+    summary:
+      "A mental healthcare platform that puts psychologists, psychiatrists and counsellors at one table, with a care coordinator who keeps every plan together.",
+    overview:
+      "The Unstable Table (TUT) brings professionals from nine disciplines together around one person, with a coordinator who listens first and builds the right team. We designed and built the platform's site: services, the team, workshops, research, resources and crisis support, all editable by TUT's own team in Sanity.",
+    challenge:
+      "People looking for mental health support are often overwhelmed before they start. The site had to feel safe and human, explain coordinated care across nine specialties without jargon, and make the first step feel small.",
+    solution:
+      "A warm, illustrated design with a clear four-step path from first message to a shared care plan. Every service has its own page, crisis helplines are always one tap away, and a Sanity CMS lets the team publish workshops, resources and research without a developer.",
+    highlights: [
+      "Nine specialties, one coordinated plan",
+      "Crisis support always in reach",
+      "Workshops, resources & research hub",
+      "Content managed in Sanity CMS",
+    ],
+    metrics: [
+      { value: "9", label: "Specialist fields" },
+      { value: "1", label: "Coordinator per person" },
+      { value: "2", label: "Working days to reply" },
+    ],
+    services: ["UI/UX design", "Custom Next.js website", "Sanity CMS", "Illustration system"],
+    tags: ["Healthcare", "Mental health", "CMS"],
+    pages: [
+      { label: "Home", d: "/work/tut-p0-d.jpg", m: "/work/tut-p0-m.jpg", dW: 1100, dH: 6000, mW: 440, mH: 7085 },
+      { label: "Services", d: "/work/tut-p1-d.jpg", m: "/work/tut-p1-m.jpg", dW: 1100, dH: 2814, mW: 440, mH: 3194 },
+      { label: "Team", d: "/work/tut-p2-d.jpg", m: "/work/tut-p2-m.jpg", dW: 1100, dH: 3677, mW: 440, mH: 3452 },
+    ],
+  },
+  {
+    slug: "cocomiles",
+    name: "Cocomiles",
+    category: "Website",
+    stack: "Next.js + Sanity",
+    year: "2026",
+    url: "https://cocomiles.in/",
+    summary:
+      "A Kerala travel house online: tours, stays, destinations and cruises, with every enquiry reaching one team.",
+    overview:
+      "Cocomiles Tour & Travel books flights, hotels, holidays, cruises and custom tours across Kerala and beyond. We built a rich, image-led travel site where tours, destinations, hotels, blog posts and traveller stories are all managed in Sanity, and every page leads to an enquiry.",
+    challenge:
+      "Travel is bought on feeling. The site had to show off Kerala's landscapes, carry a large and changing catalogue of tours and stays, and still make it effortless to ask for a quote.",
+    solution:
+      "A photo-forward design with destination and travel-style browsing, detailed tour pages with day-by-day itineraries, searchable tours from the home page, and enquiry forms throughout. The whole catalogue lives in Sanity, so the team updates prices and itineraries themselves.",
+    highlights: [
+      "Tours, hotels & destinations in one catalogue",
+      "Day-by-day itinerary pages",
+      "Search and browse by travel style",
+      "Enquiries from every page",
+    ],
+    metrics: [
+      { value: "6", label: "Travel services" },
+      { value: "8", label: "Kerala regions" },
+    ],
+    services: ["Custom Next.js website", "Sanity CMS", "UI/UX design", "Lead capture"],
+    tags: ["Travel", "Tourism", "CMS"],
+    pages: [
+      { label: "Home", d: "/work/cocomiles-p0-d.jpg", m: "/work/cocomiles-p0-m.jpg", dW: 1100, dH: 10438, mW: 440, mH: 10240 },
+      { label: "Tours", d: "/work/cocomiles-p1-d.jpg", m: "/work/cocomiles-p1-m.jpg", dW: 1100, dH: 4930, mW: 440, mH: 6661 },
+      { label: "Destinations", d: "/work/cocomiles-p2-d.jpg", m: "/work/cocomiles-p2-m.jpg", dW: 1100, dH: 4559, mW: 440, mH: 4928 },
+    ],
+  },
+  {
+    slug: "soul-wellness",
+    name: "Soul Wellness",
+    category: "Website",
+    stack: "Next.js + Sanity",
+    year: "2026",
+    url: "https://soulwellness.life/",
+    summary:
+      "Integrative support for mind, body and soul: a calm, personal site for counselling, mindful nutrition, yoga and meditation.",
+    overview:
+      "Soul Wellness is Manisha Singh's practice for people navigating chronic illness and life's harder chapters, through emotional wellness, mindful nutrition, yoga and meditation. We built a gentle, personal website with a page builder in Sanity, so new programmes and resources go live without a developer.",
+    challenge:
+      "A wellness practice built on lived experience needs a site that feels personal and quiet, not clinical or salesy, while still guiding visitors to the right programme and an easy first conversation.",
+    solution:
+      "A soft, editorial design led by Manisha's story, clear paths into each area of support, and a contact form that routes each enquiry by topic. Pages are stacked from reusable sections in Sanity, with analytics, enquiries and site health visible right inside the CMS.",
+    highlights: [
+      "Personal, story-led design",
+      "Page builder in Sanity CMS",
+      "Enquiries routed by topic",
+      "Analytics & health checks in the CMS",
+    ],
+    metrics: null,
+    services: ["UI/UX design", "Custom Next.js website", "Sanity page builder", "SEO"],
+    tags: ["Wellness", "Personal brand", "CMS"],
+    pages: [
+      { label: "Home", d: "/work/soulwellness-p0-d.jpg", m: "/work/soulwellness-p0-m.jpg", dW: 1100, dH: 5196, mW: 440, mH: 6667 },
+      { label: "Emotional wellness", d: "/work/soulwellness-p1-d.jpg", m: "/work/soulwellness-p1-m.jpg", dW: 1100, dH: 4201, mW: 440, mH: 5811 },
+    ],
+  },
+  {
+    slug: "arttech-institute",
+    name: "Art Tech Institute",
+    category: "Website",
+    stack: "Next.js",
+    year: "2026",
+    url: "https://www.arttechbsp.com/",
+    summary:
+      "A job-focused computer institute in Bilaspur: a website that turns course searches into demo-class bookings.",
+    overview:
+      "Art Tech Institute trains students and professionals in Advanced Excel, Power BI, Data Analytics, Tally Prime and AI tools. We built the institute's main website: classroom and online courses, student reviews and a free demo-class booking flow, with every lead saved to a database and emailed to the team.",
+    challenge:
+      "Students compare several institutes before choosing one. The site had to rank for local course searches, show real outcomes, and make booking a demo class the obvious next step.",
+    solution:
+      "A course-first homepage with who-it's-for and why-it-matters for every programme, links into the online course catalogue, reviews and impact numbers, and demo and contact forms that store each lead and notify the team by email.",
+    highlights: [
+      "Built for local course searches",
+      "Demo-class booking flow",
+      "Leads saved and emailed instantly",
+      "Links into the online LMS",
+    ],
+    metrics: [
+      { value: "1000+", label: "Learners trained" },
+      { value: "4.8", label: "Google rating" },
+    ],
+    services: ["Custom Next.js website", "Lead capture", "Local SEO", "UI/UX design"],
+    tags: ["Education", "Local business", "Lead gen"],
+    pages: [
+      { label: "Home", d: "/work/arttech-p0-d.jpg", m: "/work/arttech-p0-m.jpg", dW: 1100, dH: 12528, mW: 440, mH: 20871 },
+    ],
+  },
+  {
+    slug: "arttech-lms",
+    name: "Art Tech Online",
+    category: "Web app",
+    stack: "Next.js",
+    year: "2026",
+    url: "https://online.arttechbsp.com/",
+    summary:
+      "A full learning platform: video courses, paid workshops, bundles, certificates and WhatsApp updates, built for an institute with 1,000+ learners.",
+    overview:
+      "Art Tech Online is the institute's own LMS. Learners buy courses, bundles and live workshops, watch lessons chapter by chapter, track progress and earn certificates anyone can verify online. The team runs everything from an admin dashboard with sales and engagement analytics.",
+    challenge:
+      "The institute was selling online courses and workshops through a patchwork of tools. They needed one platform that handles payments, video, progress and certificates, and keeps learners informed on WhatsApp without manual work.",
+    solution:
+      "A Next.js and Prisma platform with Clerk sign-in, Razorpay payments, Mux video streaming, course progress tracking and verifiable certificates. Workshop and purchase messages go out on WhatsApp through a background queue, with email receipts and analytics for the team.",
+    highlights: [
+      "Courses, workshops & bundles with Razorpay",
+      "Mux video lessons & progress tracking",
+      "Verifiable certificates",
+      "Automated WhatsApp & email updates",
+    ],
+    metrics: [
+      { value: "1000+", label: "Professionals" },
+      { value: "4.8", label: "Google rating" },
+    ],
+    services: ["Web app development", "Payments integration", "WhatsApp automation", "Admin analytics"],
+    tags: ["EdTech", "LMS", "Payments"],
+    pages: [
+      { label: "Home", d: "/work/arttechlms-p0-d.jpg", m: "/work/arttechlms-p0-m.jpg", dW: 1100, dH: 4948, mW: 440, mH: 7794 },
+      { label: "Course bundles", d: "/work/arttechlms-p2-d.jpg", m: "/work/arttechlms-p2-m.jpg", dW: 1100, dH: 2638, mW: 440, mH: 3676 },
+    ],
+  },
+  {
+    slug: "iwish-automation",
+    name: "iWish Academy",
+    category: "Automation",
+    stack: "n8n",
+    year: "2026",
+    summary:
+      "A lead-to-enrolment pipeline in n8n: every trial booked, reminded, followed up, invoiced and enrolled without anyone copying data between tools.",
+    overview:
+      "iWish Academy runs live online classes. We built the automation behind their trial funnel: four n8n workflows that connect the website, Zoho CRM, the Wise.live classroom, WhatsApp, email and Zoho Books. A trial booking becomes a CRM lead, a student, a scheduled class and a series of reminders; a payment becomes a GST invoice, an enrolled student and paid classes.",
+    challenge:
+      "Every new trial meant copying details between the website, the CRM and the classroom, sending reminders by hand, chasing no-shows and raising invoices one by one. Leads slipped through, and the team spent their day on admin instead of students.",
+    solution:
+      "Rule-based n8n workflows for each stage: booking with slot checks and conflict alerts, timed WhatsApp and email reminders, attendance-based follow-ups, and payment handling that creates the invoice, converts the lead and registers paid classes. A separate workflow alerts the team the moment any step fails.",
+    highlights: [
+      "Website form to booked trial class in seconds",
+      "24h, 1h and start-time reminders on WhatsApp & email",
+      "No-show and attendee follow-ups by attendance",
+      "GST invoice, enrolment and class credits on payment",
+    ],
+    metrics: [
+      { value: "992", label: "Runs in 7 days" },
+      { value: "0.1%", label: "Failure rate" },
+      { value: "6", label: "Tools connected" },
+    ],
+    services: ["Workflow automation", "CRM integration", "WhatsApp automation", "Payments & invoicing"],
+    tags: ["Automation", "EdTech", "n8n"],
+    pages: [
+      { label: "Overview", d: "/work/iwish-p0-d.jpg", m: "/work/iwish-p0-m.jpg", dW: 1100, dH: 1717, mW: 440, mH: 2417 },
+      { label: "Lead & trial booking", d: "/work/iwish-p1-d.jpg", m: "/work/iwish-p1-m.jpg", dW: 1100, dH: 2059, mW: 440, mH: 1866 },
+      { label: "Payment & enrolment", d: "/work/iwish-p2-d.jpg", m: "/work/iwish-p2-m.jpg", dW: 1100, dH: 1777, mW: 440, mH: 1592 },
+    ],
+  },
 ];
 
 export const getProject = (slug) => projects.find((p) => p.slug === slug);

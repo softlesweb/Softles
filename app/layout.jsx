@@ -7,6 +7,7 @@ import RouteLoader from "./components/_components/RouteLoader";
 import MotionProvider from "./components/_components/MotionProvider";
 import OrganizationSchema from "./components/_components/OrganizationSchema";
 import QueryDialog from "./components/_components/QueryDialog";
+import BookCallScroll from "./components/_components/BookCallScroll";
 
 // GA4 measurement ID — overridable via env, with the live property as default.
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-X446Z72C6Z";
@@ -101,6 +102,7 @@ export default function RootLayout({ children }) {
         </div>
         <WhatsAppFab />
         <QueryDialog />
+        <BookCallScroll />
       </body>
       {GA_ID ? <GoogleAnalytics gaId={GA_ID} /> : null}
     </html>
