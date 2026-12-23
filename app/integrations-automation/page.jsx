@@ -1,4 +1,6 @@
 import Footer from "../components/Footer";
+import ContactSection from "../components/ContactSection";
+import RelatedServices from "../components/service/RelatedServices";
 import IntegrationsHero from "./components/IntegrationsHero";
 import IntegrationsPain from "./components/IntegrationsPain";
 import IntegrationsTechStack from "./components/IntegrationsTechStack";
@@ -7,7 +9,6 @@ import IntegrationsProcess from "./components/IntegrationsProcess";
 import IntegrationsProjects from "./components/IntegrationsProjects";
 import IntegrationsBenefits from "./components/IntegrationsBenefits";
 import IntegrationsFAQ from "./components/IntegrationsFAQ";
-import IntegrationsCTA from "./components/IntegrationsCTA";
 
 export const metadata = {
   title: "Integrations & Workflow Automation — SoftLes",
@@ -34,9 +35,14 @@ export default function IntegrationsAutomation() {
       <IntegrationsProcess />
       <IntegrationsProjects />
       <IntegrationsBenefits />
+      <RelatedServices
+        show={["ai", "webapps"]}
+        eyebrow="Related Services"
+        title="When rules aren’t enough"
+        copy="Add AI where a workflow needs judgement, or build a full app when the process outgrows your tools."
+      />
       <IntegrationsFAQ />
-      <IntegrationsCTA />
-      <Footer />
+      <ContactSection />      <Footer />
     </main>
   );
 }

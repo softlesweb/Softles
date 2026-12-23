@@ -7,9 +7,15 @@ const BASE_URL = "https://softles.in";
 export default function sitemap() {
   const routes = [
     { path: "/", priority: 1.0, changeFrequency: "weekly" },
+    { path: "/websites", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/custom-website-development", priority: 0.9, changeFrequency: "monthly" },
     { path: "/shopify-development", priority: 0.9, changeFrequency: "monthly" },
     { path: "/wordpress-development", priority: 0.9, changeFrequency: "monthly" },
     { path: "/design-prototyping", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/web-apps", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/book", priority: 0.8, changeFrequency: "yearly" },
+    { path: "/automations", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/ai-automation", priority: 0.9, changeFrequency: "monthly" },
     { path: "/integrations-automation", priority: 0.9, changeFrequency: "monthly" },
     { path: "/work", priority: 0.8, changeFrequency: "monthly" },
     ...projects.map((p) => ({

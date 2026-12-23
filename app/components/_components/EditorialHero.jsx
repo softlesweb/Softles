@@ -6,6 +6,10 @@ import WordPressArt from "./hero-art/WordPressArt";
 import ShopifyArt from "./hero-art/ShopifyArt";
 import DesignArt from "./hero-art/DesignArt";
 import IntegrationsArt from "./hero-art/IntegrationsArt";
+import WebsitesArt from "./hero-art/WebsitesArt";
+import CustomWebArt from "./hero-art/CustomWebArt";
+import WebAppArt from "./hero-art/WebAppArt";
+import AIArt from "./hero-art/AIArt";
 
 // Each page gets its own scene rather than one illustration with a swapped
 // logo — the artwork should say what the page is about on its own.
@@ -14,6 +18,10 @@ const HERO_ART = {
   shopify: ShopifyArt,
   design: DesignArt,
   integrations: IntegrationsArt,
+  websites: WebsitesArt,
+  "custom-web": CustomWebArt,
+  "web-apps": WebAppArt,
+  ai: AIArt,
 };
 
 // Spotlight-editorial hero shared by every service page: left — reveal copy

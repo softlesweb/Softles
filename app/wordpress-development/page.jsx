@@ -1,4 +1,6 @@
 import Footer from "../components/Footer";
+import ContactSection from "../components/ContactSection";
+import RelatedServices from "../components/service/RelatedServices";
 import WordPressHero from "./components/WordPressHero";
 import WordPressTrust from "./components/WordPressTrust";
 import WordPressServices from "./components/WordPressServices";
@@ -7,7 +9,6 @@ import WordPressTechStack from "./components/WordPressTechStack";
 import WordPressProjects from "./components/WordPressProjects";
 import WordPressBenefits from "./components/WordPressBenefits";
 import WordPressFAQ from "./components/WordPressFAQ";
-import WordPressCTA from "./components/WordPressCTA";
 
 export const metadata = {
   title: "WordPress Development Services — SoftLes",
@@ -31,9 +32,12 @@ export default function WordPressDevelopment() {
       <WordPressProcess />
       <WordPressTechStack />
       <WordPressBenefits />
+      <RelatedServices
+        show={["custom", "shopify", "compare"]}
+        copy="WordPress suits content-led sites. If you mainly sell products, or need something fully custom, we build those too."
+      />
       <WordPressFAQ />
-      <WordPressCTA />
-      <Footer />
+      <ContactSection />      <Footer />
     </main>
   );
 }
