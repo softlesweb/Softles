@@ -38,12 +38,11 @@ const railItems = [
 const EASE = [0.22, 1, 0.36, 1];
 
 // The headline arrives word by word, each one from behind its own mask.
-const LINE_ONE = ["We", "build", "businesses"];
+const LINE_ONE = ["We", "build", "websites,"];
 const LINE_TWO = [
-    { text: "on", accent: false },
-    { text: "WordPress", accent: true },
+    { text: "web apps", accent: true },
     { text: "&", accent: false },
-    { text: "Shopify.", accent: true },
+    { text: "AI automations.", accent: true },
 ];
 
 const word = {
@@ -213,7 +212,7 @@ export default function Hero() {
                             className="hero-reveal mt-6 text-base lg:text-lg leading-relaxed text-mute"
                             style={{ maxWidth: "50ch" }}
                         >
-                            Custom storefronts, headless builds, apps, and the integrations that keep them running. Fixed pricing agreed upfront, and support that continues after launch.
+                            Custom, Shopify and WordPress websites, web apps, AI automations, and the integrations that connect your tools and keep your business running. Fixed pricing agreed upfront, and support that continues after launch.
                         </motion.p>
 
                         <motion.div
