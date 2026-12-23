@@ -333,3 +333,55 @@ h1, h2, h3,
     .rolling-reel { transition: none !important; }
     .fill-word { opacity: 1 !important; }
 }
+
+/* Preloaders: hidden before first paint on a page already seen in this tab
+   (see the inline script in layout.jsx), and kept visibly moving while the
+   page's JavaScript is still loading. */
+html.sl-preloaded [data-preloader] { display: none !important; }
+@keyframes sl-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+.sl-prehydrate { animation: sl-breathe 1.4s ease-in-out infinite; }
+@keyframes sl-sweep { from { transform: translateX(-100%); } to { transform: translateX(400%); } }
+.sl-sweep {
+  position: absolute; top: 0; left: 0; height: 100%; width: 25%;
+  background: linear-gradient(90deg, transparent, rgb(255 77 87 / 0.85), transparent);
+  animation: sl-sweep 1.3s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sl-prehydrate, .sl-sweep { animation: none; }
+}
+
+/* Google reviews (@softles/reviews): use the site's colours in both themes.
+   !important so these win over a theme set in the reviews hub dashboard. */
+.softles-reviews {
+    --sr-font: inherit !important;
+    --sr-fg: rgb(var(--c-ink)) !important;
+    --sr-muted: rgb(var(--c-mute)) !important;
+    --sr-bg: transparent !important;
+    --sr-card-bg: rgb(var(--c-panel)) !important;
+    --sr-border: rgb(var(--c-line)) !important;
+    --sr-accent: rgb(var(--c-brand)) !important;
+    --sr-star: #fbbc04 !important;
+    --sr-radius: 1rem !important;
+    --sr-gap: 1.25rem !important;
+    --sr-padding: 1.5rem !important;
+}
+/* Three across on desktop, so six reviews fill two rows. */
+.softles-reviews[data-sr-template='grid'] [data-sr-list] {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+}
+/* Without this the star row stretches across the card (it's a flex column), and
+   the gold overlay, sized as a share of that width, shows 4 stars as 5. */
+.softles-reviews [data-sr-review] > [data-sr-stars] {
+    align-self: flex-start;
+}
+.softles-reviews [data-sr-write-review] {
+    @apply softles-secondary-button px-5 md:px-6 py-2.5 md:py-3 text-xs md:text-sm;
+}
+.softles-reviews a[data-sr-google-link],
+.softles-reviews [data-sr-attribution] a {
+    @apply text-mute transition-colors hover:text-brand;
+}
+.softles-reviews [data-sr-initials] {
+    background: rgb(var(--c-brand) / 0.15);
+    color: rgb(var(--c-brand));
+}

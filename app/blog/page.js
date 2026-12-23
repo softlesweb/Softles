@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Footer from "../components/Footer";
 
 export const metadata = {
@@ -26,9 +27,9 @@ export default function BlogPage() {
               growing online — written from real projects, not fluff. Check back shortly.
             </p>
 
-            <a href="/#book-call" className="softles-primary-button mt-8 inline-flex">
+            <Link href="/#book-call" className="softles-primary-button mt-8 inline-flex">
               Talk to us in the meantime
-            </a>
+            </Link>
           </div>
         </div>
       </section>

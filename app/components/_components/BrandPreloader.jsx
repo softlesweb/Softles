@@ -3,14 +3,22 @@
 import { useEffect, useRef, useState } from "react";
 
 // A rebuild of the NeoLeaf preloader, matched beat for beat: the wordmark is a
-// dim plate, a white wave rises through it over a fixed three seconds, the count
+// dim plate, a white wave rises through it over about three seconds, the count
 // in the corner tracks it, and then the plate goes solid white, blows up past the
 // edges of the screen and fades, taking the overlay with it.
 const VW = 1000; // wordmark viewBox — the reference box is 962x192, same ratio
 const VH = 200;
 
-const HOLD_MS = 1000; // gsap timeline delay: 1
-const FILL_MS = 3000; // .to(progress, { duration: 3, ease: "none" })
+const HOLD_MS = 400; // beat at 0% before the wave starts
+const FILL_MS = 2600; // the wave's rise
+// When the page's JavaScript arrives late (slow phone or network), the time
+// already spent looking at the overlay counts towards the timeline, so the wave
+// never starts from scratch on a screen the visitor has been watching for
+// seconds. It still gets at least this long to rise.
+const MIN_FILL_MS = 1200;
+// Waiting for a slow route: the count stops here and creeps towards 99% until
+// the page arrives, so it never sits frozen on "100%".
+const WAIT_AT = 0.9;
 const OUT_COUNTER_MS = 250; // .to(loadingProgress, { duration: .25 })
 const OUT_SOLID_AT = 250; // then the plate fills solid
 const OUT_SOLID_MS = 500; // gsap default duration
@@ -47,7 +55,7 @@ function wavePath(p, phase, widthPx, amp) {
   return `${d} L ${VW} ${bottom.toFixed(1)} L 0 ${bottom.toFixed(1)} Z`;
 }
 
-export default function BrandPreloader({ ready = true, onDone }) {
+export default function BrandPreloader({ ready = true, onDone, fromPageStart = false }) {
   const [gone, setGone] = useState(false);
   const rootRef = useRef(null);
   const boxRef = useRef(null);
@@ -55,14 +63,17 @@ export default function BrandPreloader({ ready = true, onDone }) {
   const solidRef = useRef(null);
   const counterRef = useRef(null);
   const progressRef = useRef(null);
-  // On a client-side navigation the overlay holds at 100% until the new page
-  // has committed, then plays its exit.
+  // On a client-side navigation the overlay holds near the end until the new
+  // page has committed, then finishes and plays its exit.
   const readyRef = useRef(ready);
   const onDoneRef = useRef(onDone);
   readyRef.current = ready;
   onDoneRef.current = onDone;
 
   useEffect(() => {
+    // JavaScript is running: stop the CSS breathing that covered the wait for it.
+    boxRef.current?.classList.remove("sl-prehydrate");
+
     // The page must not scroll underneath the overlay.
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -70,13 +81,7 @@ export default function BrandPreloader({ ready = true, onDone }) {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isDesktop = window.innerWidth >= 1025;
     const amp = isDesktop ? 50 : 25; // the reference's wave height
-    const start = performance.now();
-    let raf;
-    let shown = -1;
     let done = false;
-    let waitFrom = null; // when we started holding at 100% for the route
-    let waited = 0;
-    let gaveUp = false; // waited out MAX_WAIT_MS — leave without the route
 
     const finish = () => {
       if (done) return;
@@ -101,56 +106,69 @@ export default function BrandPreloader({ ready = true, onDone }) {
       };
     }
 
-    // rAF is paused in a background tab, so a slow interval keeps the timeline
-    // moving when the page is hidden — otherwise a visitor who opens the site in
-    // a background tab comes back to a frozen overlay and a locked page.
+    // On first load, performance.now() is the time since the page started
+    // loading, i.e. how long the server-rendered overlay has already been up.
+    const late = fromPageStart ? performance.now() : 0;
+    const hold = Math.max(0, HOLD_MS - late);
+    const fill = late > HOLD_MS ? Math.max(MIN_FILL_MS, FILL_MS - (late - HOLD_MS)) : FILL_MS;
+    const start = performance.now();
+    let raf;
+    let last = start;
+    let shown = 0; // progress on screen, 0..1
+    let shownPct = -1;
+    let capFrom = null; // when we started waiting for the route
+    let gaveUp = false; // waited out MAX_WAIT_MS — finish without the route
+    let exitFrom = null;
+
     const tick = (now) => {
       const t = now - start;
+      const dt = now - last;
+      last = now;
       const widthPx = boxRef.current?.offsetWidth || 0;
-      const p = clamp01((t - HOLD_MS) / FILL_MS);
+
+      let target = clamp01((t - hold) / fill);
+      if (!readyRef.current && !gaveUp && target > WAIT_AT) {
+        if (capFrom === null) capFrom = now;
+        if (now - capFrom > MAX_WAIT_MS) gaveUp = true; // the route is not coming
+        target = WAIT_AT + (0.99 - WAIT_AT) * (1 - Math.exp(-(now - capFrom) / 2500));
+      }
+      // Follows the timeline exactly, except after a wait, when it eases up to
+      // the end instead of jumping.
+      if (capFrom === null || target <= shown) shown = Math.max(shown, target);
+      else shown += (target - shown) * Math.min(1, dt / 140);
+      if (1 - shown < 0.004) shown = 1;
 
       if (pathRef.current) {
-        pathRef.current.setAttribute("d", wavePath(p, (t / 1000) * 1.8, widthPx, amp));
+        pathRef.current.setAttribute("d", wavePath(shown, (t / 1000) * 1.8, widthPx, amp));
       }
-      const value = Math.round(p * 100);
-      if (value !== shown && counterRef.current) {
-        shown = value;
+      const value = Math.round(shown * 100);
+      if (value !== shownPct && counterRef.current) {
+        shownPct = value;
         counterRef.current.textContent = String(value);
       }
 
-      if (t > HOLD_MS + FILL_MS) {
-        // Once we have given up, stay given up — re-entering the wait on every
-        // later frame would freeze the exit half-played.
-        if (!readyRef.current && !gaveUp) {
-          if (waitFrom === null) waitFrom = now;
-          if (now - waitFrom < MAX_WAIT_MS) return;
-          gaveUp = true; // the route is not coming; leave rather than hold the page
-        }
-        if (waitFrom !== null) {
-          waited += now - waitFrom;
-          waitFrom = null;
-        }
-        const e = t - (HOLD_MS + FILL_MS) - waited;
-        if (progressRef.current) {
-          progressRef.current.style.opacity = String(1 - clamp01(e / OUT_COUNTER_MS));
-        }
-        if (solidRef.current) {
-          solidRef.current.style.opacity = String(clamp01((e - OUT_SOLID_AT) / OUT_SOLID_MS));
-        }
-        if (boxRef.current) {
-          const k = clamp01((e - OUT_BLOW_AT) / OUT_BLOW_MS);
-          const ke = k * k * (3 - 2 * k); // smoothstep: settles fast without the linear drag
-          const target = (window.innerWidth / (widthPx || 1)) * (isDesktop ? 2 : 1.5);
-          boxRef.current.style.transform = `scale(${1 + (target - 1) * ke})`;
-          boxRef.current.style.opacity = String(1 - ke);
-        }
-        if (rootRef.current) {
-          rootRef.current.style.opacity = String(1 - clamp01((e - OUT_FADE_AT) / OUT_FADE_MS));
-        }
-        if (e >= OUT_TOTAL) {
-          finish();
-          stop();
-        }
+      if (shown < 1) return;
+      if (exitFrom === null) exitFrom = now;
+      const e = now - exitFrom;
+      if (progressRef.current) {
+        progressRef.current.style.opacity = String(1 - clamp01(e / OUT_COUNTER_MS));
+      }
+      if (solidRef.current) {
+        solidRef.current.style.opacity = String(clamp01((e - OUT_SOLID_AT) / OUT_SOLID_MS));
+      }
+      if (boxRef.current) {
+        const k = clamp01((e - OUT_BLOW_AT) / OUT_BLOW_MS);
+        const ke = k * k * (3 - 2 * k); // smoothstep: settles fast without the linear drag
+        const targetScale = (window.innerWidth / (widthPx || 1)) * (isDesktop ? 2 : 1.5);
+        boxRef.current.style.transform = `scale(${1 + (targetScale - 1) * ke})`;
+        boxRef.current.style.opacity = String(1 - ke);
+      }
+      if (rootRef.current) {
+        rootRef.current.style.opacity = String(1 - clamp01((e - OUT_FADE_AT) / OUT_FADE_MS));
+      }
+      if (e >= OUT_TOTAL) {
+        finish();
+        stop();
       }
     };
 
@@ -161,8 +179,9 @@ export default function BrandPreloader({ ready = true, onDone }) {
       // loop would keep running (and keep yanking the page back to the top).
       if (!done) raf = requestAnimationFrame(frame);
     };
-    // Ticks regardless of visibility: rAF also stalls when a tab is throttled
-    // or not compositing without document.hidden ever flipping.
+    // rAF pauses in a background tab and can stall when a tab is throttled or
+    // not compositing, so a slow interval keeps the timeline moving regardless:
+    // the overlay can never be left frozen on a locked page.
     const keepAlive = setInterval(() => {
       if (!done) tick(performance.now());
     }, 150);
@@ -176,6 +195,7 @@ export default function BrandPreloader({ ready = true, onDone }) {
       stop();
       document.body.style.overflow = prev;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (gone) return null;
@@ -183,13 +203,14 @@ export default function BrandPreloader({ ready = true, onDone }) {
   return (
     <div
       ref={rootRef}
+      data-preloader=""
       role="status"
       aria-live="polite"
       className="fixed inset-0 z-[130] flex select-none items-center justify-center bg-page text-center text-ink"
     >
       <span className="sr-only">Loading SoftLes</span>
       <div className="relative w-full max-w-[80%] md:max-w-[70%] lg:max-w-[740px] xl:max-w-[900px]">
-        <div ref={boxRef} className="relative w-full will-change-transform">
+        <div ref={boxRef} className="sl-prehydrate relative w-full will-change-transform">
           <svg viewBox={`0 0 ${VW} ${VH}`} className="block w-full overflow-visible" aria-hidden="true">
             <defs>
               <clipPath id="sl-wordmark">

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import CopyrightYear from "./_components/CopyrightYear";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { enter, viewportOnce, fadeUp } from "./_components/motion-presets";
@@ -187,7 +188,7 @@ export default function Footer() {
             {/* Bottom bar */}
             <div className="relative z-[1] border-t border-line">
                 <div className="service-page-container py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-dim">
-                    <p>&copy; {new Date().getFullYear()} SoftLes — Web Design Company. All rights reserved.</p>
+                    <p>&copy; <CopyrightYear /> SoftLes — Web Design Company. All rights reserved.</p>
                     <p className="italic hidden lg:block">&quot;Do something today that your future self will thank you for.&quot;</p>
                     <div className="flex gap-5">
                         <Link href="/blog" className="text-mute/85 underline underline-offset-[5px] decoration-ink/15 hover:text-ink hover:decoration-brand/70 transition-colors duration-200">Blog</Link>

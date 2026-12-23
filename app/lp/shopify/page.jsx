@@ -1,5 +1,6 @@
 import WordReveal from "../../components/_components/WordReveal";
 import Image from "next/image";
+import CopyrightYear from "../../components/_components/CopyrightYear";
 import Link from "next/link";
 import LeadForm from "./components/LeadForm";
 import WhatsappButton from "./components/WhatsappButton";
@@ -300,7 +301,7 @@ export default function ShopifyLandingPage() {
       <footer className="border-t border-line bg-panel py-8">
         <div className="service-page-container flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-mute/70">
           <Image src="/SoftLes.png" alt="SoftLes" width={100} height={30} className="h-7 w-auto object-contain" />
-          <span>© {new Date().getFullYear()} SoftLes. All rights reserved.</span>
+          <span>© <CopyrightYear /> SoftLes. All rights reserved.</span>
           <a href="mailto:info@softles.in" className="hover:text-brand transition">info@softles.in</a>
         </div>
       </footer>
