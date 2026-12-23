@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Script from "next/script";
 
 // Reads the Pixel ID from NEXT_PUBLIC_META_PIXEL_ID. Renders nothing if unset,
@@ -25,12 +26,16 @@ export default function MetaPixel() {
         `}
       </Script>
       <noscript>
-        <img
-          height="1"
-          width="1"
+        {/* Unoptimized so the request goes straight from the visitor to Meta, and eager
+            because a hidden lazy image may never load. */}
+        <Image
+          height={1}
+          width={1}
           style={{ display: "none" }}
           src={`https://www.facebook.com/tr?id=${pixelId}&ev=PageView&noscript=1`}
           alt=""
+          unoptimized
+          loading="eager"
         />
       </noscript>
     </>
