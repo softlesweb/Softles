@@ -7,7 +7,6 @@ import { navLinks } from "../navLinks";
 // Services get the big rows; the "More" menu's links join the small chips below.
 const serviceLinks = navLinks.filter((l) => l.href);
 const moreLinks = navLinks.filter((l) => !l.href).flatMap((l) => l.children);
-import { openQueryForm } from "./QueryDialog";
 
 import {
     Sheet,
@@ -174,12 +173,9 @@ export const MobileSidebar = () => {
                             Book a Discovery Call
                             <ArrowRight className="h-4 w-4" />
                         </Link>
-                        <button
-                            type="button"
-                            onClick={() => {
-                                close();
-                                openQueryForm("Mobile menu");
-                            }}
+                        <Link
+                            href="/book?src=menu"
+                            onClick={close}
                             // Same spinning-border pill as the header's query button.
                             className="relative inline-flex h-[50px] w-full overflow-hidden rounded-full p-[1px] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                         >
@@ -188,7 +184,7 @@ export const MobileSidebar = () => {
                                 <MessageSquareText className="h-4 w-4" />
                                 Send a Query
                             </span>
-                        </button>
+                        </Link>
                     </div>
                     <div className="mt-4 flex items-center justify-center gap-5 text-xs text-mute">
                         <a href="tel:+918954000202" className="inline-flex items-center gap-1.5 hover:text-ink">

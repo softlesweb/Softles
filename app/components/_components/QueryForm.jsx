@@ -2,8 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 
-// The enquiry form, shared by the header pop-up (QueryDialog) and the /book
-// page. Both send to /api/query, which emails the team and replies to the
+// The enquiry form on the /book page. It sends to /api/query, which emails the team and replies to the
 // person on WhatsApp through SandeshSetu.
 
 const fieldClass =
