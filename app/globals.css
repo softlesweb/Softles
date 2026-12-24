@@ -388,6 +388,11 @@ html.sl-preloaded [data-preloader] { display: none !important; }
 .softles-reviews [data-sr-controls] button {
     @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-panel text-xl text-ink transition-colors duration-300 hover:border-brand hover:text-brand disabled:opacity-40 disabled:hover:border-line disabled:hover:text-ink;
 }
+/* Under the reviews, show only Google's required credit ("Reviews from Google"),
+   not the hub's notes on count, order and filters. */
+.softles-reviews [data-sr-disclosure] {
+    display: none;
+}
 .softles-reviews [data-sr-initials] {
     background: rgb(var(--c-brand) / 0.15);
     color: rgb(var(--c-brand));
