@@ -7,7 +7,6 @@ import WhatsAppFab from "./components/_components/WhatsAppFab";
 import RouteLoader from "./components/_components/RouteLoader";
 import MotionProvider from "./components/_components/MotionProvider";
 import OrganizationSchema from "./components/_components/OrganizationSchema";
-import QueryDialog from "./components/_components/QueryDialog";
 import BookCallScroll from "./components/_components/BookCallScroll";
 
 // GA4 measurement ID — overridable via env, with the live property as default.
@@ -110,7 +109,6 @@ export default function RootLayout({ children }) {
           <MotionProvider>{children}</MotionProvider>
         </div>
         <WhatsAppFab />
-        <QueryDialog />
         <BookCallScroll />
       </body>
       {GA_ID ? <GoogleAnalytics gaId={GA_ID} /> : null}
