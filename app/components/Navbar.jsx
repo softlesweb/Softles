@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MobileSidebar } from "./_components/mobile-sidebar";
-import { openQueryForm } from "./_components/QueryDialog";
 import { useEffect, useState, useRef } from "react";
 import { ChevronDown, ArrowRight } from "lucide-react";
 import { navLinks } from "./navLinks";
@@ -238,16 +237,16 @@ export default function Navbar() {
                         {/* Theme toggle + CTA pinned right */}
                         <ThemeToggle className="hidden lg:flex ml-auto mr-2 xl:mr-3" />
                         {/* Same spinning-border pill as "Book a Discovery Call" */}
-                        <button
-                            type="button"
-                            onClick={() => openQueryForm("Header button")}
+                        {/* ?src tags the enquiry in the team email (see BookForm). */}
+                        <Link
+                            href="/book?src=header"
                             className="hidden lg:inline-flex relative h-10 shrink-0 mr-2 xl:mr-3 overflow-hidden rounded-full p-[1px] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                         >
                             <span className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]" />
                             <span className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-[14px] xl:px-[20px] py-[5px] text-sm font-medium text-white backdrop-blur-3xl whitespace-nowrap">
                                 Send a Query
                             </span>
-                        </button>
+                        </Link>
                         <Link
                             href="/#book-call"
                             onClick={(e) => handleSectionClick(e, "book-call")}
@@ -262,16 +261,15 @@ export default function Navbar() {
                         </Link>
 
                     <div className="ml-auto lg:ml-0 flex items-center gap-2">
-                        <button
-                            type="button"
-                            onClick={() => openQueryForm("Header button (mobile)")}
+                        <Link
+                            href="/book?src=header-mobile"
                             className="lg:hidden relative inline-flex h-9 shrink-0 overflow-hidden rounded-full p-[1px] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                         >
                             <span className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]" />
                             <span className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-4 text-xs font-medium text-white backdrop-blur-3xl whitespace-nowrap">
                                 Query
                             </span>
-                        </button>
+                        </Link>
                         <ThemeToggle className="lg:hidden" />
                         <MobileSidebar />
                     </div>
