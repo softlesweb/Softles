@@ -381,6 +381,13 @@ html.sl-preloaded [data-preloader] { display: none !important; }
 .softles-reviews [data-sr-attribution] a {
     @apply text-mute transition-colors hover:text-brand;
 }
+/* Carousel arrows: the site's base button reset removes the package's circle. */
+.softles-reviews [data-sr-controls] {
+    margin-top: 1rem;
+}
+.softles-reviews [data-sr-controls] button {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-panel text-xl text-ink transition-colors duration-300 hover:border-brand hover:text-brand disabled:opacity-40 disabled:hover:border-line disabled:hover:text-ink;
+}
 .softles-reviews [data-sr-initials] {
     background: rgb(var(--c-brand) / 0.15);
     color: rgb(var(--c-brand));

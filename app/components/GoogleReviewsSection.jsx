@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { loadWidget, ReviewsGrid } from "@softles/reviews";
+import { loadWidget, ReviewsCarousel, ReviewsGrid, ReviewsList } from "@softles/reviews";
 import ReviewsIntro from "./_components/ReviewsIntro";
 
 // The widget set up in the Softles Reviews hub. Its ID is public; the API key
@@ -16,17 +16,23 @@ export default function GoogleReviewsSection() {
   );
 }
 
+// The layout follows the widget's template in the hub. Masonry and wall use the
+// grid; the badge and floating templates are not page sections, so they get it too.
+const TEMPLATES = { carousel: ReviewsCarousel, list: ReviewsList };
+
 async function Reviews() {
   const result = await loadWidget(WIDGET_ID);
   // No key yet, the hub is unreachable or there are no reviews: leave the section
   // out rather than show a heading over an empty space.
   if (!result.ok || result.data.reviews.length === 0) return null;
+  const Template = TEMPLATES[result.data.widget?.template] ?? ReviewsGrid;
 
   return (
     <section id="reviews" className="w-full py-12 md:pt-20 md:pb-24 overflow-x-clip bg-page">
       <div className="service-page-container mx-auto w-full flex flex-col">
         <ReviewsIntro />
-        <ReviewsGrid data={result.data} limit={6} label="Google reviews of Softles" className="softles-reviews mt-10 md:mt-12" />
+        {/* Which reviews, how many and in what order are set on the widget in the hub. */}
+        <Template data={result.data} label="Google reviews of Softles" className="softles-reviews mt-10 md:mt-12" />
       </div>
     </section>
   );
