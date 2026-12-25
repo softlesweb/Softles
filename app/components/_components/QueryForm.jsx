@@ -2,7 +2,9 @@
 
 import { useCallback, useRef, useState } from "react";
 
-// The enquiry form on the /book page. It sends to /api/query, which emails the team and replies to the
+// The enquiry form on the /book page. The query is one line, since it's quoted
+// back in the WhatsApp acknowledgement; longer detail goes in Notes, which only
+// the team sees (in the email). It sends to /api/query, which emails the team and replies to the
 // person on WhatsApp through SandeshSetu.
 
 const fieldClass =
@@ -38,7 +40,7 @@ export const COUNTRY_CODES = [
     { code: "+94", flag: "🇱🇰", name: "Sri Lanka" },
 ];
 
-const emptyForm = { name: "", countryCode: "+91", phone: "", organization: "", message: "", website: "" };
+const emptyForm = { name: "", countryCode: "+91", phone: "", organization: "", message: "", notes: "", website: "" };
 
 /** Joins the picked country code and the typed number, e.g. "+91 9876543210". */
 function fullPhone({ countryCode, phone }) {
@@ -147,14 +149,21 @@ export default function QueryForm({
 
             <div className="flex gap-2">
                 <label className="sr-only" htmlFor={id("code")}>Country code</label>
-                <select id={id("code")} autoComplete="tel-country-code" value={form.countryCode} onChange={update("countryCode")}
-                    className={`${fieldClass} !w-auto shrink-0 cursor-pointer pr-2`}>
-                    {COUNTRY_CODES.map((c) => (
-                        <option key={c.code + c.name} value={c.code} title={c.name}>
-                            {c.flag} {c.code}
-                        </option>
-                    ))}
-                </select>
+                {/* Own arrow instead of the browser's, so it sits inside the padding. */}
+                <div className="relative shrink-0">
+                    <select id={id("code")} autoComplete="tel-country-code" value={form.countryCode} onChange={update("countryCode")}
+                        className={`${fieldClass} !w-auto cursor-pointer appearance-none !pr-10`}>
+                        {COUNTRY_CODES.map((c) => (
+                            <option key={c.code + c.name} value={c.code} title={c.name}>
+                                {c.flag} {c.code}
+                            </option>
+                        ))}
+                    </select>
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+                        className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-mute">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
+                </div>
                 <label className="sr-only" htmlFor={id("phone")}>WhatsApp number</label>
                 <input id={id("phone")} type="tel" inputMode="tel" autoComplete="tel-national" placeholder="WhatsApp number *" required maxLength={30}
                     pattern="[0-9+()\-\s]{6,}" title="Enter a valid phone number"
@@ -165,9 +174,15 @@ export default function QueryForm({
             <input id={id("org")} type="text" autoComplete="organization" placeholder="Organization" maxLength={150}
                 value={form.organization} onChange={update("organization")} className={fieldClass} />
 
+            {/* One line: it's quoted in the WhatsApp reply ("We've noted your interest in …"). */}
             <label className="sr-only" htmlFor={id("message")}>Your query</label>
-            <textarea id={id("message")} placeholder="Your query *" rows={4} required maxLength={2000}
-                value={form.message} onChange={update("message")} className={`${fieldClass} resize-none`} />
+            <input id={id("message")} type="text" placeholder="Your query *" required maxLength={120}
+                value={form.message} onChange={update("message")} className={fieldClass} />
+
+            {/* Only the team sees notes; they are not part of the WhatsApp reply. */}
+            <label className="sr-only" htmlFor={id("notes")}>Notes</label>
+            <textarea id={id("notes")} placeholder="Notes (budget, timeline, links…)" rows={4} maxLength={2000}
+                value={form.notes} onChange={update("notes")} className={`${fieldClass} resize-none`} />
 
             {/* Honeypot for bots — hidden from people and screen readers. */}
             <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"
