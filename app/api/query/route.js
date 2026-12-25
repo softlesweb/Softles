@@ -1,9 +1,11 @@
 import { Resend } from "resend";
 import { normalizeWhatsAppNumber, sendQueryAcknowledgement } from "@/lib/sandeshSetu";
+import { queryEmail } from "@/lib/queryEmail";
 
-// Quick-query pop-up (header button, /query link, QR code).
-// 1. Sends the person a WhatsApp acknowledgement through SandeshSetu.
-// 2. Emails the lead to the team (with whether the WhatsApp went out).
+// The enquiry form on /book (header and menu "Send a Query" buttons).
+// 1. Sends the person a WhatsApp acknowledgement through SandeshSetu, quoting
+//    their one-line query. Notes are never sent on WhatsApp.
+// 2. Emails the lead, notes included, to the team (with whether the WhatsApp went out).
 // The request succeeds when the team email is sent; a WhatsApp failure is
 // logged and reported but never loses the lead.
 export async function POST(request) {
@@ -17,8 +19,9 @@ export async function POST(request) {
   const name = clean(body.name, 100);
   const phone = clean(body.phone, 30);
   const organization = clean(body.organization, 150);
-  const message = clean(body.message, 2000);
-  const source = clean(body.source, 100) || "Quick query pop-up";
+  const message = clean(body.message, 120).replace(/\s+/g, " ");
+  const notes = clean(body.notes, 2000);
+  const source = clean(body.source, 100) || "Book page";
 
   // Honeypot: real people never fill the hidden "website" field.
   if (clean(body.website, 200)) return Response.json({ ok: true });
@@ -50,34 +53,23 @@ export async function POST(request) {
   const to = process.env.CONTACT_TO_EMAIL || "softlesweb@gmail.com";
   const from = process.env.CONTACT_FROM_EMAIL || "SoftLes Website <onboarding@resend.dev>";
 
-  const rows = [
-    ["Name", name],
-    ["WhatsApp", `+${whatsappNumber}`],
-    ["Organization", organization || "—"],
-    ["Source", source],
-    ["WhatsApp reply", wa.success ? "Sent via SandeshSetu" : "Not sent, follow up manually"],
-  ];
-
-  const html = `
-    <h2 style="margin:0 0 12px">New query: ${escapeHtml(name)}</h2>
-    <table style="border-collapse:collapse;font-family:sans-serif;font-size:14px">
-      ${rows
-        .map(
-          ([k, v]) =>
-            `<tr><td style="padding:4px 12px 4px 0;color:#666"><strong>${escapeHtml(k)}</strong></td><td style="padding:4px 0">${escapeHtml(v)}</td></tr>`
-        )
-        .join("")}
-    </table>
-    <p style="margin-top:16px"><strong>Query:</strong></p>
-    <p style="white-space:pre-wrap;font-family:sans-serif;font-size:14px">${escapeHtml(message)}</p>
-  `;
+  const email = queryEmail({
+    name,
+    whatsappNumber,
+    organization,
+    message,
+    notes,
+    source,
+    whatsappSent: wa.success,
+  });
 
   try {
     const { error } = await resend.emails.send({
       from,
       to: [to],
-      subject: `New query — ${source}: ${name}${organization ? ` (${organization})` : ""}`,
-      html,
+      subject: email.subject,
+      html: email.html,
+      text: email.text,
     });
     if (error) {
       console.error("Resend error:", error);
@@ -96,12 +88,4 @@ export async function POST(request) {
 
 function clean(value, max) {
   return String(value ?? "").trim().slice(0, max);
-}
-
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
 }
