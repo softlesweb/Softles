@@ -381,6 +381,14 @@ html.sl-preloaded [data-preloader] { display: none !important; }
 .softles-reviews [data-sr-attribution] a {
     @apply text-mute transition-colors hover:text-brand;
 }
+/* Carousel: swipe or use the arrows; no visible scrollbar. */
+.softles-reviews [data-sr-track] {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.softles-reviews [data-sr-track]::-webkit-scrollbar {
+    display: none;
+}
 /* Carousel arrows: the site's base button reset removes the package's circle. */
 .softles-reviews [data-sr-controls] {
     margin-top: 1rem;
